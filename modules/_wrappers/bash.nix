@@ -2,8 +2,9 @@
 {
   types,
   merge,
+  promise,
   ...
-} @ adios: {
+}: {
   inputs = {
     mkWrapper.from = {parent}: parent.mkWrapper;
     nixpkgs.from = {parent}: parent.nixpkgs;
@@ -31,7 +32,7 @@
     aliases = {
       type = types.attrsOf types.string;
       merge = merge.attrs.recursively;
-      default = adios.promise ({options}: import ./shell/aliases.nix // options.extraAliases);
+      default = promise ({options}: import ./shell/aliases.nix // options.extraAliases);
     };
     extraPackages = {
       type = types.listOf types.derivation;
@@ -40,15 +41,15 @@
     };
     package = {
       type = types.derivation;
-      default = adios.promise ({inputs}: inputs.nixpkgs.pkgs.bashInteractive);
+      default = promise ({inputs}: inputs.nixpkgs.pkgs.bashInteractive);
     };
   };
 
-  mutations."/bash".extraPackages = adios.promise ({inputs}: [
+  mutations."/bash".extraPackages = promise ({inputs}: [
     inputs.nixpkgs.pkgs.bash-completion
   ]);
 
-  mutations."/bash".bashrc = adios.promise ({inputs}: ''
+  mutations."/bash".bashrc = promise ({inputs}: ''
     [ -r "${inputs.nixpkgs.pkgs.bash-completion}/etc/profile.d/bash_completion.sh" ] && \
       source "${inputs.nixpkgs.pkgs.bash-completion}/etc/profile.d/bash_completion.sh"
   '');
@@ -57,7 +58,7 @@
     ${import ./shell/env.nix}
   '';
 
-  inputs.mkWrapper.options = adios.promise ({
+  inputs.mkWrapper.options = promise ({
     options,
     inputs,
   }: let
@@ -94,5 +95,5 @@
     flags = ["--rcfile" "$out/.bashrc"];
   });
 
-  result = adios.promise ({results}: results.mkWrapper);
+  result = promise ({results}: results.mkWrapper);
 }

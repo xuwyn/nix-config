@@ -1,8 +1,8 @@
 # fastfetch profile switcher script
-adios: {
+{promise, ...}: {
   inputs.nixpkgs.from = {parent}: parent.nixpkgs;
 
-  result = adios.promise ({inputs}: let
+  result = promise ({inputs}: let
     pkgs = inputs.nixpkgs.pkgs;
     logos = import ./fastfetch/logos.nix pkgs;
     json = pkgs.formats.json {};

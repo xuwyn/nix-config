@@ -1,8 +1,12 @@
 # shop -> comma
-{flakeInputs, ...} @ adios: {
+{
+  flakeInputs,
+  promise,
+  ...
+}: {
   inputs.nixpkgs.from = {parent}: parent.nixpkgs;
 
-  result = adios.promise ({inputs, ...}: let
+  result = promise ({inputs, ...}: let
     pkgs = inputs.nixpkgs.pkgs;
     lib = inputs.nixpkgs.lib;
     system = pkgs.stdenv.hostPlatform.system;

@@ -1,4 +1,8 @@
-{types, ...} @ adios: {
+{
+  types,
+  promise,
+  ...
+}: {
   inputs = {
     nixpkgs.from = {parent}: parent.nixpkgs;
   };
@@ -6,11 +10,11 @@
   options = {
     package = {
       type = types.derivation;
-      default = adios.promise ({inputs}: inputs.nixpkgs.pkgs.nix-search-tv);
+      default = promise ({inputs}: inputs.nixpkgs.pkgs.nix-search-tv);
     };
   };
 
-  result = adios.promise ({
+  result = promise ({
     options,
     inputs,
   }: let

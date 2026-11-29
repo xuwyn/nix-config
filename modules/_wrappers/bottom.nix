@@ -1,11 +1,15 @@
-{types, ...} @ adios: {
+{
+  types,
+  promise,
+  ...
+}: {
   options = {
     extraSettings = {
       type = types.attrs;
       default = {};
     };
 
-    settings.default = adios.promise ({options}:
+    settings.default = promise ({options}:
       {
         enable_gpu = true;
         theme = "nord";

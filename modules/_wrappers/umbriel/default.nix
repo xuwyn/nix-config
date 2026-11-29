@@ -2,8 +2,10 @@
   types,
   flakeInputs,
   username,
+  promise,
+  merge,
   ...
-} @ adios: {
+}: {
   inputs = {
     nixpkgs.from = {parent}: parent.nixpkgs;
   };
@@ -11,35 +13,42 @@
   options = {
     package = {
       type = types.derivation;
-      default = adios.promise ({inputs}: flakeInputs.umbriel.packages.${inputs.nixpkgs.pkgs.stdenv.hostPlatform.system}.default);
+      default = promise ({inputs}: flakeInputs.umbriel.packages.${inputs.nixpkgs.pkgs.stdenv.hostPlatform.system}.default);
     };
+
     desktop = {
       type = types.attrs;
       default = {};
     };
+
     extraSettings = {
       type = types.attrs;
       default = {};
     };
+
     extraWindowRules = {
       type = types.listOf types.attrs;
       default = [];
     };
+
     extraAnimation = {
       type = types.attrs;
       default = {};
     };
+
     extraEnvironment = {
       type = types.attrs;
       default = {};
     };
+
     extraKeybinds = {
       type = types.attrs;
       default = {};
     };
+
     settings = {
       type = types.attrs;
-      default = adios.promise ({
+      default = promise ({
         options,
         inputs,
       }: let
@@ -64,7 +73,7 @@
     };
   };
 
-  result = adios.promise ({
+  result = promise ({
     options,
     inputs,
   }: let
@@ -74,7 +83,7 @@
 
     # inject -c when run bare (the session/service case) or with -s,
     # leave subcommands like config-replace untouched
-    wrapped-umbriel = pkgs.writeShellScript "umbriel" ''
+    umbriel-wrapped = pkgs.writeShellScript "umbriel" ''
       if [ "$#" -eq 0 ] || [ "$1" = "-s" ]; then
         set -- -c ${lib.escapeShellArg configFile} "$@"
       fi
@@ -90,7 +99,7 @@
     '';
   in
     pkgs.symlinkJoin {
-      name = "wrapped-umbriel";
+      name = "umbriel-wrapped";
       paths = [options.package];
       meta = options.package.meta;
       passthru.providedSessions = ["umbriel"];
@@ -99,7 +108,7 @@
         ${umbriel} config validate -c ${configFile}
 
         rm $out/bin/umbriel
-        ln -s ${wrapped-umbriel} $out/bin/umbriel
+        ln -s ${umbriel-wrapped} $out/bin/umbriel
 
         rm $out/share/systemd/user/umbriel.service
         substitute ${options.package}/share/systemd/user/umbriel.service $out/share/systemd/user/umbriel.service \

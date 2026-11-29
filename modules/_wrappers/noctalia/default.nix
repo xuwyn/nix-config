@@ -2,15 +2,18 @@
   types,
   flakeInputs,
   username,
+  promise,
+  merge,
   ...
-} @ adios: {
+}: {
   options = {
     desktop = {
       type = types.attrs;
       default = {};
     };
-    package.default = adios.promise ({inputs}: flakeInputs.noctalia.packages.${inputs.nixpkgs.pkgs.stdenv.hostPlatform.system}.default);
-    # package.default = adios.promise ({inputs}: let
+
+    package.default = promise ({inputs}: flakeInputs.noctalia.packages.${inputs.nixpkgs.pkgs.stdenv.hostPlatform.system}.default);
+    # package.default = promise ({inputs}: let
     #   pkgs = inputs.nixpkgs.pkgs;
     # in
     #   pkgs.writeShellScriptBin "noctalia" ''
@@ -20,11 +23,14 @@
     #     pname = "noctalia";
     #     meta.mainProgram = "noctalia";
     #   });
+
     extraSettings = {
       type = types.attrs;
       default = {};
+      merge = merge.attrs.recursively;
     };
-    settings.default = adios.promise ({
+
+    settings.default = promise ({
       options,
       inputs,
     }:

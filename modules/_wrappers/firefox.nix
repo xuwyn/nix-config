@@ -1,8 +1,9 @@
 {
   types,
   flakeInputs,
+  promise,
   ...
-} @ adios: {
+}: {
   options = {
     extraPolicies = {
       type = types.attrs;
@@ -10,7 +11,7 @@
       description = "Host-specific policies, shallow-merged over the defaults";
     };
 
-    policies.default = adios.promise ({
+    policies.default = promise ({
       inputs,
       options,
     }: let

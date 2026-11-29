@@ -116,8 +116,8 @@
     match.app_id = ''^(xdg-desktop-portal-gtk|org.gnome.FileRoller)$'';
     default_floating = true;
     default_floating_size = {
-      width = 0.4;
-      height = 0.4;
+      width = 0.5;
+      height = 0.6;
     };
     opacity = 0.90;
   }

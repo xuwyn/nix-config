@@ -1,17 +1,21 @@
-{types, ...} @ adios: {
+{
+  types,
+  promise,
+  ...
+}: {
   options = {
     extraSettings = {
       type = types.attrs;
       default = {};
     };
 
-    settings.default = adios.promise ({options}:
+    settings.default = promise ({options}:
       (builtins.fromTOML (builtins.readFile ./preset.toml))
       // {scan_timeout = 250;}
       // options.extraSettings);
   };
 
-  mutations."/zsh".extraZshrc = adios.promise ({
+  mutations."/zsh".extraZshrc = promise ({
     inputs,
     result,
   }: let
@@ -20,5 +24,5 @@
     eval "$(${getExe result} init zsh)"
   '');
 
-  mutations."/zsh".extraPackages = adios.promise ({result}: [result]);
+  mutations."/zsh".extraPackages = promise ({result}: [result]);
 }

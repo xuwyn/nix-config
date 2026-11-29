@@ -1,4 +1,8 @@
-{types, ...} @ adios: {
+{
+  types,
+  promise,
+  ...
+}: {
   inputs.zsh.from = {parent}: parent.zsh;
 
   options = {
@@ -14,7 +18,7 @@
       type = types.attrs;
       default = {};
     };
-    settings.default = adios.promise ({
+    settings.default = promise ({
       options,
       inputs,
     }: let

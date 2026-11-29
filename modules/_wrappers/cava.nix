@@ -1,4 +1,8 @@
-{types, ...} @ adios: {
+{
+  types,
+  promise,
+  ...
+}: {
   inputs = {
     mkWrapper.from = {parent}: parent.mkWrapper;
     nixpkgs.from = {parent}: parent.nixpkgs;
@@ -24,11 +28,11 @@
     };
     package = {
       type = types.derivation;
-      default = adios.promise ({inputs}: inputs.nixpkgs.pkgs.cava);
+      default = promise ({inputs}: inputs.nixpkgs.pkgs.cava);
     };
   };
 
-  options.settings.default = adios.promise ({
+  options.settings.default = promise ({
     options,
     inputs,
   }: let
@@ -66,7 +70,7 @@
       };
   });
 
-  inputs.mkWrapper.options = adios.promise ({
+  inputs.mkWrapper.options = promise ({
     options,
     inputs,
   }: let
@@ -83,5 +87,5 @@
     flags = optionals (options ? configFile || options ? settings) ["-p" "${configPath}"];
   });
 
-  result = adios.promise ({results}: results.mkWrapper);
+  result = promise ({results}: results.mkWrapper);
 }

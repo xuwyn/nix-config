@@ -1,4 +1,8 @@
-{types, ...} @ adios: {
+{
+  types,
+  promise,
+  ...
+}: {
   options = {
     extraSettings = {
       type = types.attrs;
@@ -8,7 +12,7 @@
       type = types.bool;
       default = false;
     };
-    settings.default = adios.promise ({options}:
+    settings.default = promise ({options}:
       {
         color_theme =
           if options.noctaliaThemeEnabled
@@ -29,7 +33,7 @@
       }
       // options.extraSettings);
 
-    package.default = adios.promise ({inputs}: let
+    package.default = promise ({inputs}: let
       inherit (inputs.nixpkgs) pkgs;
       btop =
         if !pkgs.stdenv.hostPlatform.isDarwin

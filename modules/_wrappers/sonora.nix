@@ -2,18 +2,27 @@
 {
   flakeInputs,
   types,
+  merge,
+  promise,
   ...
-} @ adios: {
+}: {
   inputs.nixpkgs.from = {parent}: parent.nixpkgs;
 
   options = {
+    package = {
+      type = types.derivation;
+      default = promise ({inputs}: flakeInputs.sonora.packages.${inputs.nixpkgs.pkgs.stdenv.hostPlatform.system}.default);
+    };
+
     noctaliaThemeEnabled = {
       type = types.bool;
       default = false;
     };
+
     settings = {
       type = types.attrs;
-      default = adios.promise ({options}: {
+      merge = merge.attrs.recursively;
+      default = promise ({options}: {
         provider = "youtube";
         appearance = {
           theme =
@@ -38,24 +47,20 @@
         };
       });
     };
-    extraSettings = {
-      type = types.attrs;
-      default = {};
-    };
   };
 
-  result = adios.promise ({
+  result = promise ({
     inputs,
     options,
     ...
   }: let
     pkgs = inputs.nixpkgs.pkgs;
     lib = pkgs.lib;
-    sonora = flakeInputs.sonora.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    sonora = options.package;
 
     generated =
       (pkgs.formats.json {}).generate "sonora-settings.json"
-      ({version = 1;} // lib.recursiveUpdate options.settings options.extraSettings);
+      ({version = 1;} // options.settings);
 
     configPath =
       if pkgs.stdenv.hostPlatform.isDarwin

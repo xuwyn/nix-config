@@ -1,8 +1,9 @@
 {
   types,
   username,
+  promise,
   ...
-} @ adios: {
+}: {
   options = {
     noctaliaThemeEnabled = {
       type = types.bool;
@@ -11,7 +12,7 @@
 
     theme = {
       type = types.string;
-      default = adios.promise (
+      default = promise (
         {options}:
           if options.noctaliaThemeEnabled
           then "noctalia"
@@ -20,7 +21,7 @@
       description = "Theme name written into config.kdl";
     };
 
-    configContents.default = adios.promise (
+    configContents.default = promise (
       {options}:
         ''
           theme "${options.theme}"

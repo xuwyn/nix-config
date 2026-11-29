@@ -1,4 +1,8 @@
-{types, ...} @ adios: {
+{
+  types,
+  promise,
+  ...
+}: {
   inputs = {
     mkWrapper.from = {parent}: parent.mkWrapper;
     nixpkgs.from = {parent}: parent.nixpkgs;
@@ -7,7 +11,7 @@
   options = {
     package = {
       type = types.derivation;
-      default = adios.promise ({inputs}: inputs.nixpkgs.pkgs.swayimg);
+      default = promise ({inputs}: inputs.nixpkgs.pkgs.swayimg);
     };
 
     initLuaFile = {
@@ -17,12 +21,12 @@
 
     extraPackages = {
       type = types.listOf types.derivation;
-      default = adios.promise ({inputs}: with inputs.nixpkgs.pkgs; [wl-clipboard]);
+      default = promise ({inputs}: with inputs.nixpkgs.pkgs; [wl-clipboard]);
       description = "Packages added to the wrapper's PATH.";
     };
   };
 
-  inputs.mkWrapper.options = adios.promise (
+  inputs.mkWrapper.options = promise (
     {
       options,
       inputs,
@@ -38,5 +42,5 @@
     }
   );
 
-  result = adios.promise ({results}: results.mkWrapper);
+  result = promise ({results}: results.mkWrapper);
 }

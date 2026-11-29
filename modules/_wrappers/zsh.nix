@@ -1,8 +1,9 @@
 {
   types,
   merge,
+  promise,
   ...
-} @ adios: {
+}: {
   options = {
     extraAliases = {
       type = types.attrs;
@@ -12,11 +13,11 @@
       type = types.string;
       default = "";
     };
-    aliases.default = adios.promise ({options, ...}: import ./shell/aliases.nix // options.extraAliases);
+    aliases.default = promise ({options, ...}: import ./shell/aliases.nix // options.extraAliases);
 
     extraPackages.mutators = ["/eza" "/zoxide" "/starship"];
 
-    plugins.default = adios.promise ({inputs, ...}: let
+    plugins.default = promise ({inputs, ...}: let
       inherit (inputs.nixpkgs) pkgs;
     in
       with pkgs; [
@@ -36,7 +37,7 @@
       SAVEHIST = 10000;
     };
 
-    zshrc.default = adios.promise ({inputs, ...}: let
+    zshrc.default = promise ({inputs, ...}: let
       inherit (inputs.nixpkgs) pkgs;
     in ''
       HISTFILE="$HOME/.zsh_history"
@@ -67,7 +68,7 @@
     };
   };
 
-  mutations."/zsh".extraZshrc = adios.promise ({
+  mutations."/zsh".extraZshrc = promise ({
     options,
     inputs,
   }: let
@@ -84,7 +85,7 @@
     ${lib.getExe pkgs.microfetch}
   '');
 
-  mutations."/kitty".shell = adios.promise ({
+  mutations."/kitty".shell = promise ({
     result,
     inputs,
   }:

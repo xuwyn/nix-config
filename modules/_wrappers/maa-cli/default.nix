@@ -1,58 +1,66 @@
 {
   flakeInputs,
   types,
+  promise,
   ...
-} @ adios: {
-  inputs.nixpkgs.from = {parent}: parent.nixpkgs;
+}: {
+  inputs = {
+    mkWrapper.from = {parent}: parent.mkWrapper;
+    nixpkgs.from = {parent}: parent.nixpkgs;
+  };
 
   options = {
     package = {
       type = types.derivation;
-      default =
-        adios.promise ({inputs}:
-          inputs.nixpkgs.pkgs.callPackage ./package.nix {inputs = flakeInputs;});
+      default = promise (
+        {inputs}: inputs.nixpkgs.pkgs.callPackage ./package.nix {inputs = flakeInputs;}
+      );
     };
 
     profile = {
-      type = types.path;
-      default = adios.promise ({inputs}:
-        if inputs.nixpkgs.pkgs.stdenv.hostPlatform.isDarwin
-        then ./profiles/playcover.json
-        else ./profiles/waydroid.json);
+      type = types.pathLike;
+      default = promise (
+        {inputs}:
+          if inputs.nixpkgs.pkgs.stdenv.hostPlatform.isDarwin
+          then ./profiles/playcover.json
+          else ./profiles/waydroid.json
+      );
     };
 
-    configDir = {
-      type = types.derivation;
-      default = adios.promise ({
-        options,
-        inputs,
-      }:
-        inputs.nixpkgs.pkgs.runCommand "maa-config" {} ''
-          mkdir -p $out/profiles
-          ln -s ${options.profile} $out/profiles/default.json
-          ln -s ${./tasks} $out/tasks
-        '');
+    tasks = {
+      type = types.pathLike;
+      default = ./tasks;
     };
   };
 
-  result = adios.promise ({
-    options,
-    inputs,
-  }: let
-    pkgs = inputs.nixpkgs.pkgs;
-    lib = pkgs.lib;
-  in
-    pkgs.symlinkJoin {
-      pname = "maa-cli-wrapped";
-      version = options.package.version;
-      paths = [options.package];
-      nativeBuildInputs = [pkgs.makeWrapper];
-      postBuild = ''
-        wrapProgram $out/bin/maa \
-          ${lib.optionalString pkgs.stdenv.hostPlatform.isLinux
-          "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [pkgs.stdenv.cc.cc.lib pkgs.zlib]}"} \
-          --set MAA_CONFIG_DIR ${options.configDir}
-      '';
-      meta = options.package.meta;
-    });
+  inputs.mkWrapper.options = promise (
+    {
+      options,
+      inputs,
+    }: let
+      pkgs = inputs.nixpkgs.pkgs;
+    in {
+      inherit (options) package;
+      binaryPaths = ["$out/bin/maa"];
+      symlinks = {
+        "$out/config/profiles/default.json" =
+          if options ? profile
+          then options.profile
+          else null;
+        "$out/config/tasks" =
+          if options ? tasks
+          then options.tasks
+          else null;
+      };
+      environment = {
+        MAA_CONFIG_DIR = "$out/config";
+      };
+      wrapperArgs =
+        if pkgs.stdenv.hostPlatform.isLinux
+        then "--prefix LD_LIBRARY_PATH : ${pkgs.lib.makeLibraryPath [pkgs.stdenv.cc.cc.lib pkgs.zlib]}"
+        else "";
+    }
+  );
+
+  result = promise ({results}: results.mkWrapper);
 }

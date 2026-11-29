@@ -1,8 +1,9 @@
 {
   types,
   flakeInputs,
+  promise,
   ...
-} @ adios: {
+}: {
   inputs = {
     nixpkgs.from = {parent}: parent.nixpkgs;
   };
@@ -18,7 +19,7 @@
     };
   };
 
-  result = adios.promise ({
+  result = promise ({
     options,
     inputs,
   }:

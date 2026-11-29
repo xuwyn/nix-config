@@ -2,8 +2,9 @@
   types,
   username,
   flakePath,
+  promise,
   ...
-} @ adios: {
+}: {
   inputs = {
     mkWrapper.from = {parent}: parent.mkWrapper;
     nixpkgs.from = {parent}: parent.nixpkgs;
@@ -21,11 +22,11 @@
     };
     package = {
       type = types.derivation;
-      default = adios.promise ({inputs}: inputs.nixpkgs.pkgs.nh);
+      default = promise ({inputs}: inputs.nixpkgs.pkgs.nh);
     };
   };
 
-  inputs.mkWrapper.options = adios.promise ({
+  inputs.mkWrapper.options = promise ({
     options,
     inputs,
   }: let
@@ -39,5 +40,5 @@
     environment.NH_FLAKE = "${homeDirectory}/${options.flakePath}";
   });
 
-  result = adios.promise ({results}: results.mkWrapper);
+  result = promise ({results}: results.mkWrapper);
 }

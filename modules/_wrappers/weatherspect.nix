@@ -45,7 +45,6 @@
 
     package = {
       type = types.derivation;
-      description = "The weatherspect package to be wrapped.";
       default = promise ({inputs}: let
         pkgs = inputs.nixpkgs.pkgs;
         perl = pkgs.perl.withPackages (p:

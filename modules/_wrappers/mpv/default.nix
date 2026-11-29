@@ -1,6 +1,6 @@
-{types, ...} @ adios: {
+{promise, ...}: {
   options = {
-    scripts.default = adios.promise ({inputs, ...}: let
+    scripts.default = promise ({inputs, ...}: let
       inherit (inputs.nixpkgs) pkgs;
     in
       with pkgs.mpvScripts; [

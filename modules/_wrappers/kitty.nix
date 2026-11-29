@@ -1,8 +1,9 @@
 {
   types,
   merge,
+  promise,
   ...
-} @ adios: {
+}: {
   options = {
     shell = {
       type = types.string;
@@ -25,7 +26,7 @@
       type = types.string;
       default = "";
     };
-    configFile.default = adios.promise ({
+    configFile.default = promise ({
       options,
       inputs,
     }: let

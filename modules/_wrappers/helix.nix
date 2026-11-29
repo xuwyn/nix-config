@@ -2,10 +2,11 @@
   types,
   flakeInputs,
   username,
+  promise,
   ...
-} @ adios: {
+}: {
   options = {
-    package.default = adios.promise ({inputs}: inputs.nixpkgs.pkgs.evil-helix);
+    package.default = promise ({inputs}: inputs.nixpkgs.pkgs.evil-helix);
     extraSettings = {
       type = types.attrs;
       default = {};
@@ -23,7 +24,7 @@
       default = false;
     };
 
-    themeDir.default = adios.promise ({
+    themeDir.default = promise ({
       options,
       inputs,
     }: let
@@ -47,7 +48,7 @@
           }
         ]);
 
-    settings.default = adios.promise ({options}:
+    settings.default = promise ({options}:
       {
         theme =
           if options.noctaliaThemeEnabled
@@ -69,7 +70,7 @@
       }
       // options.extraSettings);
 
-    extraPackages.default = adios.promise ({inputs}:
+    extraPackages.default = promise ({inputs}:
       with inputs.nixpkgs.pkgs; [
         nil
         alejandra
@@ -89,7 +90,7 @@
         rustfmt
       ]);
 
-    languages.default = adios.promise ({options}:
+    languages.default = promise ({options}:
       {
         language = [
           {

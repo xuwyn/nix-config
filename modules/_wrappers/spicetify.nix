@@ -1,15 +1,16 @@
 {
   types,
   flakeInputs,
+  promise,
   ...
-} @ adios: {
+}: {
   inputs.nixpkgs.from = {parent}: parent.nixpkgs;
 
   options = {
     theme = {
       type = types.attrs;
       default =
-        adios.promise ({inputs}:
+        promise ({inputs}:
           (flakeInputs.spicetify-nix.legacyPackages.${inputs.nixpkgs.pkgs.stdenv.hostPlatform.system}).themes.catppuccin);
     };
     colorScheme = {
@@ -18,7 +19,7 @@
     };
     enabledExtensions = {
       type = types.listOf types.attrs;
-      default = adios.promise ({inputs}:
+      default = promise ({inputs}:
         with (flakeInputs.spicetify-nix.legacyPackages.${inputs.nixpkgs.pkgs.stdenv.hostPlatform.system}).extensions; [
           adblockify
           shuffle
@@ -30,7 +31,7 @@
     };
   };
 
-  result = adios.promise ({
+  result = promise ({
     options,
     inputs,
   }:

@@ -2,8 +2,9 @@
   flakeInputs,
   types,
   username,
+  promise,
   ...
-} @ adios: {
+}: {
   options = {
     extraSettings = {
       type = types.attrs;
@@ -26,9 +27,9 @@
       default = false;
     };
 
-    keymap.default = adios.promise ({options}: import ./keymap.nix // options.extraKeymap);
+    keymap.default = promise ({options}: import ./keymap.nix // options.extraKeymap);
 
-    settings.default = adios.promise ({options}:
+    settings.default = promise ({options}:
       {
         log.enabled = true;
         mgr = {
@@ -54,7 +55,7 @@
       }
       // options.extraSettings);
 
-    plugins.default = adios.promise ({inputs}: let
+    plugins.default = promise ({inputs}: let
       p = inputs.nixpkgs.pkgs.yaziPlugins;
     in {
       "full-border.yazi" = p.full-border;
@@ -70,7 +71,7 @@
       require("smart-enter"):setup { open_multi = true }
     '';
 
-    theme.default = adios.promise ({options}:
+    theme.default = promise ({options}:
       {
         flavor = let
           custom =
@@ -93,7 +94,7 @@
       }
       // options.extraTheme);
 
-    flavors.default = adios.promise ({
+    flavors.default = promise ({
       options,
       inputs,
     }:
