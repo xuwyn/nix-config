@@ -6,8 +6,8 @@
   self,
   ...
 }: let
-  nixpkgs = inputs.nixpkgs;
-  lib = nixpkgs.lib;
+  inherit (inputs) nixpkgs;
+  inherit (nixpkgs) lib;
   hjemShim = import ./hjem-shim.nix {inherit lib inputs;};
 
   # ---------------------------------------------------------------- discovery
@@ -25,26 +25,86 @@
 
   allowedKeys = ["module" "targets" "target" "tags" "tag" "platforms" "platform" "hjemCompat"];
 
+  isStringList = v: builtins.isList v && lib.all builtins.isString v;
+
+  keyTypes = {
+    module = v: lib.isAttrs v || lib.isFunction v;
+    targets = isStringList;
+    tags = isStringList;
+    platforms = isStringList;
+    target = builtins.isString;
+    tag = builtins.isString;
+    platform = builtins.isString;
+    hjemCompat = builtins.isBool;
+  };
+
   loadModules = dir:
     recursivelyImport dir
     |> map (
       path: let
         imported = import path;
-        isRemina = lib.isAttrs imported && lib.any (k: imported ? ${k}) allowedKeys; # fail loudly for typo with `modules`
+
+        isRemina = lib.isAttrs imported && lib.any (k: imported ? ${k}) allowedKeys;
+
         unknown =
           lib.attrNames imported
           |> lib.filter (k: !lib.elem k allowedKeys);
 
+        wrongType =
+          keyTypes
+          |> lib.attrNames
+          |> lib.filter (k: imported ? ${k} && !keyTypes.${k} imported.${k});
+
+        duplicatedKeys =
+          {
+            targets = "target";
+            tags = "tag";
+            platforms = "platform";
+          }
+          |> lib.filterAttrs (plural: singular: imported ? ${plural} && imported ? ${singular})
+          |> lib.mapAttrsToList (plural: singular: "[${singular} ${plural}]");
+
         remina =
           if isRemina
           then
-            assert lib.assertMsg (imported ? module && unknown == [])
-            "${toString path}: needs a `module` key, and no unknown keys (got: ${toString unknown}); allowed: ${toString allowedKeys}"; imported
-          else {module = imported;};
+            assert lib.assertMsg (
+              imported ? module
+              && lib.any (k: imported ? ${k}) (lib.remove "module" allowedKeys)
+              && unknown == []
+            ) ''
+              ${toString path}: invalid remina metadata
+
+              Needs a `module` key plus at least one other valid key, and no unknown keys.
+              If no filtering is needed, drop the metadata and write the module directly as
+              an attrset or function.
+              Unknown keys: ${toString unknown}
+              Allowed keys: ${toString allowedKeys}
+            '';
+            assert lib.assertMsg (wrongType == []) ''
+              ${toString path}: wrong value type for: ${toString wrongType}
+
+              plural keys (targets, tags, platforms) take a list of strings,
+              singular keys (target, tag, platform) take a single string,
+              hjemCompat takes a bool,
+              module takes an attrset or a function.
+            '';
+            assert lib.assertMsg (duplicatedKeys == []) ''
+              ${toString path}: duplicated keys: ${toString duplicatedKeys}
+
+              Use either the plural (list) or the singular (string), not both.
+            ''; imported
+          else
+            # no valid key: a bare module, but throw warning for `modules` typo
+            lib.warnIf (lib.isAttrs imported && imported ? modules) ''
+              ${toString path}: has a `modules` key but no valid remina key
+              Treating this file as: module = { modules = {...}; ... };
+              Did you mean `module`?
+            ''
+            {module = imported;};
       in
         remina
         // {
-          # wrap `module` so eval errors name this file instead of <unknown-file>.
+          # wrap `module` so eval errors name this file instead of <unknown-file>
           module = lib.setDefaultModuleLocation path remina.module;
         }
     );
@@ -53,7 +113,7 @@
   matchesTarget = m: target: let
     # Read a filter as a list, accepting either spelling:
     #   tags = [ "a" "b" ]   or   tag = "a"
-    # Returns null when the module sets neither. If both are set, the plural wins.
+    # Returns null when the module sets neither
     pick = plural: singular:
       if m ? ${plural}
       then m.${plural}
@@ -75,27 +135,24 @@
     targetOk && tagsOk && platformOk && hjemOk;
 
   # ------------------------------------------------------------------ builders
+  # "user@host" -> { user; host; }
+  parseHjem = target: let
+    m = builtins.match "([^@]+)@([^@]+)" target;
+  in
+    if m == null
+    then throw ''remina: hjem target "${target}" must look like "user@host"''
+    else {
+      user = lib.elemAt m 0;
+      host = lib.elemAt m 1;
+    };
+
   mkHost = target: args: let
     system = args.system or "x86_64-linux";
     isHjem = args.isHjem or false;
 
-    parseHjem =
-      if isHjem
-      then
-        (let
-          m = builtins.match "([^@]+)@([^@]+)" target;
-        in
-          if m == null
-          then throw ''remina: hjem target "${target}" must look like "user@host"''
-          else {
-            user = lib.elemAt m 0;
-            host = lib.elemAt m 1;
-          })
-      else null; # never reachable
-
     host =
       if isHjem
-      then parseHjem.host
+      then (parseHjem target).host
       else target;
 
     tags = args.tags or [];
@@ -112,37 +169,35 @@
       |> lib.concatMap loadModules
       |> lib.filter (m: matchesTarget m targetInfo);
 
-    specialArgs =
-      (args.specialArgs or {})
-      // {
-        inherit system tags host;
-      }
-      // lib.optionalAttrs isHjem {
-        inherit (parseHjem) user;
-        users = [parseHjem.user];
-      };
-
     # extraModules are never filtered (overlays, allowUnfree...)
     modules = map (m: m.module) filteredModules ++ (args.extraModules or []);
   in
     if isHjem
     then
       hjemShim {
-        inherit system specialArgs modules;
+        inherit system modules;
+        specialArgs =
+          (args.specialArgs or {})
+          // {
+            inherit system tags host;
+            inherit (parseHjem target) user;
+            users = [(parseHjem target).user];
+          };
         pkgs = args.mkPkgs system;
-        user = parseHjem.user;
+        user = (parseHjem target).user;
         home =
           args.home
           or (
             if lib.hasSuffix "-darwin" system
-            then "/Users/${parseHjem.user}"
-            else "/home/${parseHjem.user}"
+            then "/Users/${(parseHjem target).user}"
+            else "/home/${(parseHjem target).user}"
           );
       }
     else
       (
         (args.builder or (import "${nixpkgs}/nixos/lib/eval-config.nix")) {
-          inherit system specialArgs modules;
+          inherit system modules;
+          specialArgs = (args.specialArgs or {}) // {inherit system tags host;};
         }
       )
       # used by ci to read system per config without eval
@@ -217,8 +272,14 @@
           specialArgs = {inherit inputs self;} // specialArgs;
           # nixpkgs.* options don't exist outside a NixOS-style eval
           extraModules = lib.optionals (!isHjem) (
-            [{nixpkgs.config.allowUnfree = true;}]
-            ++ lib.optional (preset.applyOverlays && overlays != []) {nixpkgs.overlays = overlays;}
+            [
+              {
+                nixpkgs.config.allowUnfree = true;
+              }
+            ]
+            ++ lib.optional (preset.applyOverlays && overlays != []) {
+              nixpkgs.overlays = overlays;
+            }
           );
         }
         // lib.optionalAttrs isHjem {
@@ -232,11 +293,45 @@
         }
       )
       hosts;
-  in {
-    nixosConfigurations = mkPreset "nixos" nixos // mkPreset "rpi" rpi;
-    darwinConfigurations = mkPreset "darwin" darwin;
-    hjemConfigurations = mkPreset "hjem" hjem;
-  };
+
+    nixosSets = [
+      (mkPreset "nixos" nixos)
+      (mkPreset "rpi" rpi)
+    ];
+
+    nixosHosts = nixosSets |> lib.mergeAttrsList;
+    darwinHosts = mkPreset "darwin" darwin;
+    hjemHosts = mkPreset "hjem" hjem;
+
+    findDuplicates = names:
+      names
+      |> builtins.groupBy (name: name)
+      |> lib.filterAttrs (_: occurrences: lib.length occurrences > 1)
+      |> lib.attrNames;
+
+    # Error: rpi would silently override nixos, since both are nixosConfigurations
+    duplicatedNixos = nixosSets |> lib.concatMap lib.attrNames |> findDuplicates;
+
+    # Warning: the same name reused across different outputs, not fatal
+    # hjem keys are "user@host", only count host names (users on the same host count once)
+    duplicatedHosts =
+      [
+        (lib.attrNames nixosHosts)
+        (lib.attrNames darwinHosts)
+        (hjemHosts |> lib.attrNames |> map (key: (parseHjem key).host) |> lib.unique)
+      ]
+      |> lib.concatLists
+      |> findDuplicates;
+  in
+    assert lib.assertMsg (duplicatedNixos == [])
+    "remina: duplicated hostnames in more than one nixos preset: ${toString duplicatedNixos}";
+      lib.warnIf (duplicatedHosts != [])
+      "remina: hostnames reused in more than one output (not a collision): ${toString duplicatedHosts}"
+      {
+        nixosConfigurations = nixosHosts;
+        darwinConfigurations = darwinHosts;
+        hjemConfigurations = hjemHosts;
+      };
 in {
-  inherit recursivelyImport mkHost mkHosts mkReminaOutputs;
+  inherit recursivelyImport mkReminaOutputs;
 }
