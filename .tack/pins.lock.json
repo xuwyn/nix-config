@@ -13,7 +13,8 @@
     "hjem": "github:feel-co/hjem",
     "homebrew-cask": "github:homebrew/homebrew-cask",
     "homebrew-core": "github:homebrew/homebrew-core",
-    "maa-cli": "github:MaaAssistantArknights/maa-cli",
+    "maa-cli-aarch64-darwin": "https://github.com/MaaAssistantArknights/maa-cli/releases/download/{tag}/maa_cli-{tag}-aarch64-apple-darwin.tar.gz",
+    "maa-cli-x86_64-linux": "https://github.com/MaaAssistantArknights/maa-cli/releases/download/{tag}/maa_cli-{tag}-x86_64-unknown-linux-gnu.tar.gz",
     "mac-app-util": "github:hraban/mac-app-util",
     "microfetch": "github:NotAShelf/microfetch",
     "multiverse": "github:fzakaria/nixpkgs-multiverse",
@@ -170,17 +171,19 @@
     },
     "public": true
   },
-  "maa-cli": {
-    "type": "github",
-    "owner": "MaaAssistantArknights",
-    "repo": "maa-cli",
-    "rev": "1c4ce653d61ec58ca8091b80293ad581cbdd4cf6",
-    "narHash": "sha256-5qfA37es0wgVV8c8RqLrG4dtqc4T12w1OXf220h+eio=",
-    "lastModified": 1793711025,
-    "archive": {
-      "hash": "sha256-r6G01qPpvlvadX8qlhoxr7CiGujpIopbSVWLZu7+MBs=",
-      "outHash": "sha256-NlWvSjGRxzrAUmUjEbrTLVTGQOX415Eohh0ZF1KtvVw="
-    },
+  "maa-cli-aarch64-darwin": {
+    "type": "fixed",
+    "url": "https://github.com/MaaAssistantArknights/maa-cli/releases/download/v0.7.8/maa_cli-v0.7.8-aarch64-apple-darwin.tar.gz",
+    "sha256": "sha256-WtrqBfEvxRGb5culAUI3kNSV8wZNAgBwO8RlFyfDCOY=",
+    "unpack": "file",
+    "tag": "v0.7.8",
+    "version": "0.7.8"
+  },
+  "maa-cli-x86_64-linux": {
+    "type": "fixed",
+    "url": "https://github.com/MaaAssistantArknights/maa-cli/releases/download/v0.7.8/maa_cli-v0.7.8-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "sha256-isEGhqNr0ifNey8mJWUsuLvPK56gAfyI14gDD+2wX78=",
+    "unpack": "file",
     "tag": "v0.7.8",
     "version": "0.7.8"
   },

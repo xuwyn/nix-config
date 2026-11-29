@@ -1,44 +1,58 @@
-{flakeInputs, ...} @ adios: {
+{
+  flakeInputs,
+  types,
+  ...
+} @ adios: {
   inputs.nixpkgs.from = {parent}: parent.nixpkgs;
 
-  result = adios.promise ({inputs, ...}: let
-    pkgs = inputs.nixpkgs.pkgs;
-    lib = pkgs.lib;
-    src = flakeInputs.maa-cli;
-
-    maa-cli = pkgs.rustPlatform.buildRustPackage {
-      pname = "maa-cli";
-      version = (lib.importTOML "${src}/crates/maa-cli/Cargo.toml").package.version;
-      inherit src;
-      cargoLock.lockFile = "${src}/Cargo.lock";
-      cargoBuildFlags = ["--package" "maa-cli"];
-      nativeBuildInputs = [pkgs.pkg-config];
-      buildInputs = with pkgs; [openssl libgit2];
-      doCheck = false;
-      meta.mainProgram = "maa";
+  options = {
+    package = {
+      type = types.derivation;
+      default =
+        adios.promise ({inputs}:
+          inputs.nixpkgs.pkgs.callPackage ./package.nix {inputs = flakeInputs;});
     };
 
-    profile =
-      if pkgs.stdenv.hostPlatform.isDarwin
-      then ./profiles/playcover.json
-      else ./profiles/waydroid.json;
+    profile = {
+      type = types.path;
+      default = adios.promise ({inputs}:
+        if inputs.nixpkgs.pkgs.stdenv.hostPlatform.isDarwin
+        then ./profiles/playcover.json
+        else ./profiles/waydroid.json);
+    };
 
-    configDir = pkgs.runCommand "maa-config" {} ''
-      mkdir -p $out/profiles
-      ln -s ${profile} $out/profiles/default.json
-      ln -s ${./tasks} $out/tasks
-    '';
+    configDir = {
+      type = types.derivation;
+      default = adios.promise ({
+        options,
+        inputs,
+      }:
+        inputs.nixpkgs.pkgs.runCommand "maa-config" {} ''
+          mkdir -p $out/profiles
+          ln -s ${options.profile} $out/profiles/default.json
+          ln -s ${./tasks} $out/tasks
+        '');
+    };
+  };
+
+  result = adios.promise ({
+    options,
+    inputs,
+  }: let
+    pkgs = inputs.nixpkgs.pkgs;
+    lib = pkgs.lib;
   in
     pkgs.symlinkJoin {
-      name = "maa-cli-wrapped";
-      paths = [maa-cli];
+      pname = "maa-cli-wrapped";
+      version = options.package.version;
+      paths = [options.package];
       nativeBuildInputs = [pkgs.makeWrapper];
       postBuild = ''
         wrapProgram $out/bin/maa \
           ${lib.optionalString pkgs.stdenv.hostPlatform.isLinux
           "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [pkgs.stdenv.cc.cc.lib pkgs.zlib]}"} \
-          --set MAA_CONFIG_DIR ${configDir}
+          --set MAA_CONFIG_DIR ${options.configDir}
       '';
-      meta = maa-cli.meta;
+      meta = options.package.meta;
     });
 }

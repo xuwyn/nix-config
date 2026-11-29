@@ -7,6 +7,7 @@
 # scheme rest expands rest into {path}
 [shorturls]
 # gh = "github:{path}"
+maa-cli = "https://github.com/MaaAssistantArknights/maa-cli/releases/download/{tag}/maa_cli-{tag}-{path}.tar.gz"
 
 # all_follow maps input names to the top-level pin they follow
 # opt out per-input with exclude_follow
@@ -131,10 +132,14 @@ type = "fetch"
 url            = "github:sonorahq/sonora/nightly" # stable was not cached 😭
 exclude_follow = ["nixpkgs"]
 
+[groups.maa-cli]
+type   = "fixed"
+unpack = "file"
+tag    = "v{version}"
+
 [inputs.maa-cli]
-url  = "github:MaaAssistantArknights/maa-cli"
-type = "fetch"
-tag  = "v{version}"
+maa-cli-x86_64-linux.url   = "maa-cli:x86_64-unknown-linux-gnu"
+maa-cli-aarch64-darwin.url = "maa-cli:aarch64-apple-darwin"
 
 [inputs.umbrella-fetch]
 url = "github:xuwyn/Umbrella-Fetch"
