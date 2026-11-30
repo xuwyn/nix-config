@@ -72,6 +72,7 @@
           }
         ];
       };
+
       systemd.services.atticd = {
         after = ["postgresql.service"];
         requires = ["postgresql.service"];
@@ -81,17 +82,10 @@
       systemd.services.tailscale-cert-renew = {
         after = ["tailscaled.service"];
         wants = ["tailscaled.service"];
-        wantedBy = ["multi-user.target"];
-        before = ["nginx.service"];
-        # restart if tailscaled is loaded but not connected to server yet
         serviceConfig = {
           Type = "oneshot";
-          Restart = "on-failure";
-          RestartSec = "5s";
+          ExecStartPre = "${unstableNixpkgs.tailscale}/bin/tailscale wait";
         };
-        # prevent rapid restart if tailscale server is inaccessible
-        startLimitIntervalSec = 300;
-        startLimitBurst = 10;
         script = ''
           ${unstableNixpkgs.tailscale}/bin/tailscale cert \
             --cert-file /var/lib/atticd-certs/tailscale.crt \
@@ -99,13 +93,15 @@
             ${domain}
           chown root:${config.services.nginx.group} /var/lib/atticd-certs/tailscale.key
           chmod 640 /var/lib/atticd-certs/tailscale.key
+          ${config.systemd.package}/bin/systemctl reload-or-restart nginx.service
         '';
       };
+
       systemd.timers.tailscale-cert-renew = {
         wantedBy = ["timers.target"];
         timerConfig = {
+          OnBootSec = "2min";
           OnCalendar = "weekly";
-          Persistent = true;
         };
       };
 
@@ -114,9 +110,6 @@
         "d /var/lib/atticd-certs 0750 root ${config.services.nginx.group} -"
         "d /mnt/atticd/storage 0750 atticd atticd -"
       ];
-
-      # reload nginx if cert changed
-      systemd.services.nginx.reloadTriggers = ["/var/lib/atticd-certs/tailscale.crt"];
 
       # setup nginx for tailscale
       services.nginx = {
