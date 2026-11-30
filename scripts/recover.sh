@@ -2,13 +2,9 @@
 #
 # recover.sh
 #
-# Recover a btrfs+LUKS+preservation NixOS externally
-# without reformatting or destroying any data in /persist.
-# This only works if the keys to decrypt user password
-# are still intact in /persist.
-#
-# Use this script for cases like boot freezes and/or
-# user environment being inaccessible to run nixos-rebuild
+# Recovers an existing btrfs+LUKS+preservation NixOS from an external ISO
+# without reformatting anything. Use this script for boot freezes or when
+# the user environment is too broken to run nixos-rebuild.
 #
 # Usage: ./recover.sh
 
@@ -18,6 +14,7 @@ set -o pipefail
 
 DEFAULT_FLAKE="github:xuwyn/nix-config"
 DEFAULT_MAPPER_NAME="cryptroot"
+PROFILES_DIR="/mnt/nix/var/nix/profiles"
 
 # Mounting order matters: parent dirs before children
 declare -A SUBVOLS=(
@@ -26,10 +23,17 @@ declare -A SUBVOLS=(
   [persist]="/persist"
 )
 
+# yes/no with optional default
 function yesno() {
-  local prompt="$1"
+  local prompt="$1" default="${2:-}" hint="[y/n]" yn
+  case $default in
+  y) hint="[Y/n]" ;;
+  n) hint="[y/N]" ;;
+  esac
+
   while true; do
-    read -rp "$prompt [y/n] " yn
+    read -rp "$prompt $hint " yn
+    yn="${yn:-$default}" # empty input -> default
     case $yn in
     [Yy]*)
       echo "y"
@@ -136,6 +140,57 @@ function restore_secrets() {
   fi
 }
 
+# Thanks iynaix! <3
+# https://github.com/iynaix/dotfiles/blob/dcb6b5f3101d26575b0aa45cd7f4714ec8a6504e/recover.sh#L22
+# select_from_list "Prompt text" item1 item2 item3 ...
+# Prints the selected item to stdout. Menu and prompts go to stderr.
+select_from_list() {
+  local prompt="$1"
+  shift
+  local items=("$@")
+  local selection
+
+  if [ "${#items[@]}" -eq 0 ]; then
+    echo "No items provided for selection" >&2
+    return 1
+  fi
+
+  echo -e "\n$prompt\n" >&2
+  for i in "${!items[@]}"; do
+    printf "%d) %s\n" $((i + 1)) "${items[i]}" >&2
+  done
+
+  while true; do
+    echo "" >&2
+    read -rp "Enter a number (1-${#items[@]}): " selection
+    if [[ "$selection" =~ ^[0-9]+$ ]] && ((selection >= 1 && selection <= ${#items[@]})); then
+      printf '%s\n' "${items[selection - 1]}"
+      return 0
+    fi
+    echo "Invalid selection. Please enter a number between 1 and ${#items[@]}." >&2
+  done
+}
+
+function has_local_generations() {
+  compgen -G "$PROFILES_DIR/system-*-link" >/dev/null
+}
+
+function run_local_generation() {
+  local generations sel gen_num generation_dir
+
+  # newest first
+  mapfile -t generations < <(sudo env "PATH=$PATH" nix-env --list-generations --profile "$PROFILES_DIR/system" | tac)
+  sel=$(select_from_list "Available generations:" "${generations[@]}") || exit 1
+  gen_num=$(awk '{print $1}' <<<"$sel") # ignore leading space
+  generation_dir=$(readlink "$PROFILES_DIR/system-${gen_num}-link")
+
+  echo "Re-installing NixOS from generation $gen_num"
+  sudo env "PATH=$PATH" nixos-install \
+    --root /mnt \
+    --no-root-password \
+    --system "$generation_dir"
+}
+
 function run_rebuild() {
   local flake_ref host git_rev flake_uri
 
@@ -168,7 +223,8 @@ function run_rebuild() {
 function main() {
   require_root_priv
 
-  echo "================ NixOS btrfs/LUKS recovery ================"
+  echo "Recovers a btrfs+LUKS+preservation NixOS from a live ISO without reformatting."
+  echo "Keys used to decrypt secrets must still be intact in /persist for this to work."
   echo
 
   check_nixos_install_tools
@@ -176,13 +232,29 @@ function main() {
   open_luks
   mount_subvols
   restore_secrets
-  run_rebuild
+
+  local restore_type="repo"
+  if has_local_generations; then
+    if [[ $(yesno "Local generations found. Restore from one?" y) == "y" ]]; then
+      restore_type="gen"
+    fi
+  else
+    echo "No local generations found, falling back to flake install."
+  fi
+
+  if [[ $restore_type == "gen" ]]; then
+    run_local_generation
+  else
+    run_rebuild
+  fi
 
   echo
   echo "Rebuild complete."
   local uefi_reboot
   uefi_reboot=$(yesno "Reboot now?")
   if [[ "$uefi_reboot" == "y" ]]; then
+    sudo umount -R /mnt
+    sudo cryptsetup close "${MAPPER_DEV##*/}"
     sudo systemctl reboot --firmware-setup
   fi
 }
