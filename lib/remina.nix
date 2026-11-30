@@ -166,6 +166,7 @@
 
     filteredModules =
       args.modules or []
+      |> lib.unique
       |> lib.concatMap loadModules
       |> lib.filter (m: matchesTarget m targetInfo);
 
