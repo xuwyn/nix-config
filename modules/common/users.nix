@@ -7,11 +7,7 @@
   wm = self.wrapperModules.${system};
   isDarwin = lib.hasSuffix "-darwin" system;
 in {
-  programs.zsh = {
-    enable = true; # default on darwin
-    package = wm.zsh {};
-  };
-
+  programs.zsh.enable = true; # default on darwin
   programs.bash.enable = true; # default on nixos
 
   custom.users = {

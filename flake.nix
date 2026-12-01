@@ -6,7 +6,11 @@
     systems = ["x86_64-linux" "aarch64-darwin" "aarch64-linux"];
     perSystem = f: lib.genAttrs systems (system: f inputs.nixpkgs.legacyPackages.${system} system);
 
-    overlays = import ./modules/_overlays {inherit inputs;};
+    overlays = import ./modules/_overlays {
+      inherit inputs;
+      inherit (args) self;
+    };
+
     username = "wyn";
     flakePath = "nix-config"; # relative to $HOME
 
@@ -45,7 +49,7 @@
 
     wrapperModules = perSystem (_: system: let
       pkgs = import inputs.nixpkgs {
-        inherit system overlays;
+        inherit system;
         config.allowUnfree = true;
       };
       inherit (inputs.adios) adios;

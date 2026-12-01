@@ -1,4 +1,5 @@
 {
+  flakeInputs,
   types,
   merge,
   promise,
@@ -73,6 +74,9 @@
     inputs,
   }: let
     inherit (inputs.nixpkgs) lib pkgs;
+    microfetch = flakeInputs.microfetch.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
+      patches = (old.patches or []) ++ [../../patches/microfetch-logo.patch];
+    });
   in ''
     ${import ./shell/env.nix}
 
@@ -82,7 +86,7 @@
 
     ${options.hostZshrc}
 
-    ${lib.getExe pkgs.microfetch}
+    ${lib.getExe microfetch}
   '');
 
   mutations."/kitty".shell = promise ({

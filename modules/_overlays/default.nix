@@ -1,4 +1,8 @@
-{inputs, ...}: let
+{
+  inputs,
+  self,
+  ...
+}: let
   multiverseOverlays = pkgs: final: prev:
     builtins.listToAttrs (map
       (p: {
@@ -9,10 +13,7 @@
 in [
   (multiverseOverlays [])
 
-  # patching this way is not IFD 😆
   (final: prev: {
-    microfetch = inputs.microfetch.packages.${final.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
-      patches = (old.patches or []) ++ [../../patches/microfetch-logo.patch];
-    });
+    zsh = self.wrapperModules.${final.stdenv.hostPlatform.system}.zsh {};
   })
 ]
