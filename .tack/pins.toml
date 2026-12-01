@@ -12,8 +12,13 @@ maa-cli = "https://github.com/MaaAssistantArknights/maa-cli/releases/download/{t
 # all_follow maps input names to the top-level pin they follow
 # opt out per-input with exclude_follow
 [all_follow]
-nixpkgs = "nixpkgs"
-# nixpkgs = ["nixpkgs-stable", "nixpkgs-unstable"]
+nixpkgs        = "nixpkgs"
+nix-darwin     = "nix-darwin"
+systems        = "default"
+flake-compat   = "flake-compat"
+home-manager   = "home-manager"
+nixpkgs-darwin = "nixpkgs"
+treefmt-nix    = "treefmt-nix"
 
 # inputs.<name> fields
 #   url             required, shorturl ok, ?rev=<sha> pins an exact commit
