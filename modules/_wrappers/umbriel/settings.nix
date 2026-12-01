@@ -33,7 +33,7 @@ in {
   include.optional.files = ["/home/${username}/.config/umbriel/noctalia.toml"];
 
   general = {
-    autostart = ["noctalia &"] ++ startupCommands;
+    autostart = ["noctalia -d"] ++ startupCommands;
     mod_key = "Super"; # Force Super instead of nested-session Alt
     xwayland = true; # Requires xwayland-satellite; restart to change
     show_cheatsheet = false; # Show the keybind overlay on startup
