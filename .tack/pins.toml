@@ -173,3 +173,6 @@ exclude_follow = ["nixpkgs"]
 [inputs.weatherspect]
 url  = "github:AnotherFoxGuy/weatherspect"
 type = "fetch"
+
+[tack]
+recomposable = true

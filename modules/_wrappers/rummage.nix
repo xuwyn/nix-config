@@ -57,7 +57,7 @@
       type = types.derivation;
       default =
         promise ({inputs}:
-          flakeInputs.rummage.packages.${inputs.nixpkgs.pkgs.stdenv.hostPlatform.system}.rummage-with-photos);
+          flakeInputs.rummage.packages.${inputs.nixpkgs.pkgs.stdenv.hostPlatform.system}.default);
     };
   };
 
