@@ -4,6 +4,8 @@
     lib,
     config,
     users,
+    self,
+    system,
     ...
   }: let
     cfg = config.custom.users;
@@ -65,6 +67,8 @@
       cfg;
 
       users.groups = lib.mkIf (lib.any (u: u.isDeployer) (lib.attrValues cfg)) {deploy = {};};
+
+      users.defaultUserShell = self.wrapperModules.${system}.bash {};
 
       environment.shells = lib.unique (map (u: u.shell) (lib.attrValues cfg));
 

@@ -114,9 +114,9 @@
     "type": "github",
     "owner": "Ly-sec",
     "repo": "Cressida",
-    "rev": "f73f30a2199121146fc8a044072dae56ca389171",
-    "narHash": "sha256-YQISFL4X4b9cd8nMUc3AkdbSF6xZ7pOJXr5cfER83So=",
-    "lastModified": 1795785788,
+    "rev": "dc3476165d9ca99136bb93f15076b626dbcfbaca",
+    "narHash": "sha256-CIFdG75cSbk2xPduK3Xo+oNhVmm22JH9eTQEzFG5DSw=",
+    "lastModified": 1796039055,
     "public": true
   },
   "deploy-rs": {

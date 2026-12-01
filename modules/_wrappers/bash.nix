@@ -36,7 +36,7 @@
     };
     extraPackages = {
       type = types.listOf types.derivation;
-      mutators = ["/bash" "/eza" "/zoxide"];
+      mutators = ["/eza" "/zoxide"];
       merge = merge.lists.concat;
     };
     package = {
@@ -45,13 +45,20 @@
     };
   };
 
-  mutations."/bash".extraPackages = promise ({inputs}: [
-    inputs.nixpkgs.pkgs.bash-completion
-  ]);
-
+  # https://github.com/NixOS/nixpkgs/blob/e713fda5ec9fad59317d86214b1ee646a11896ea/nixos/modules/programs/bash/bash-completion.nix#L28-L47
   mutations."/bash".bashrc = promise ({inputs}: ''
-    [ -r "${inputs.nixpkgs.pkgs.bash-completion}/etc/profile.d/bash_completion.sh" ] && \
-      source "${inputs.nixpkgs.pkgs.bash-completion}/etc/profile.d/bash_completion.sh"
+    if shopt -q progcomp &>/dev/null; then
+      . "${inputs.nixpkgs.pkgs.bash-completion}/etc/profile.d/bash_completion.sh"
+      nullglobStatus=$(shopt -p nullglob)
+      shopt -s nullglob
+      for p in $NIX_PROFILES; do
+        for m in "$p/etc/bash_completion.d/"*; do
+          . "$m"
+        done
+      done
+      eval "$nullglobStatus"
+      unset nullglobStatus p m
+    fi
   '');
 
   mutations."/bash".extraBashrc = ''

@@ -26,10 +26,10 @@
 
       duckduckgo-no-ai-search = buildMozillaXpiAddon {
         pname = "duckduckgo-no-ai-search";
-        version = "2026.6.5";
+        version = "2026.11.6";
         addonId = "noai@duckduckgo.com";
-        url = "https://addons.mozilla.org/firefox/downloads/file/4838098/duckduckgo_no_ai_search-2026.6.5.xpi";
-        sha256 = "sha256-KEj36AcTlR/FTR5i5BiDW+ShlXBx2+04cCy6TqSp0Kg=";
+        url = "https://addons.mozilla.org/firefox/downloads/file/5216380/duckduckgo_no_ai_search-2026.11.6.xpi";
+        sha256 = "sha256-b3aiGUXK8uoLPIdQKLrsv18nu6hAs2sH6V2DAMV3ntM=";
         meta = {
           homepage = "https://noai.duckduckgo.com";
           platforms = lib.platforms.all;
@@ -38,10 +38,10 @@
 
       sink-it-for-reddit = buildMozillaXpiAddon {
         pname = "sink-it-for-reddit";
-        version = "8.6.0";
+        version = "8.18.0";
         addonId = "{09acf9ff-55d4-4366-a1a9-c9b3c8877c09}";
-        url = "https://addons.mozilla.org/firefox/downloads/file/4913795/sink_it_for_reddit-8.6.0.xpi";
-        sha256 = "sha256-L6sQXoPH+BadLbHVeWElE3rAGpKR9bByrBKSygeeHpk=";
+        url = "https://addons.mozilla.org/firefox/downloads/file/5332178/sink_it_for_reddit-8.18.0.xpi";
+        sha256 = "sha256-MdNDog5B53gP2QXOHx9GWGeoYr2hCeIuZyg/EvpLHxk=";
         meta.platforms = lib.platforms.all;
       };
 
