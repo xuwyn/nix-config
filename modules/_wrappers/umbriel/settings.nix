@@ -8,15 +8,22 @@ in {
   scratchpad = [
     {
       name = "empty";
-      layout.mode = "scrolling";
+      # set layout to `dwindle` instead of `scrolling` (2026-12-02)
+      # window moving into `scrolling` scratchpad does NOT obey `default_maximize` rule
+      layout.mode = "dwindle";
+      proportional_size = true;
     }
     {
       name = "btop";
       spawn_when_empty = "kitty --class scratchpad-terminal btop";
+      proportional_size = true;
+      hide_when_empty = true;
     }
     {
       name = "yazi";
       spawn_when_empty = "kitty --class scratchpad-terminal yazi";
+      proportional_size = true;
+      hide_when_empty = true;
     }
   ];
 

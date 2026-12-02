@@ -34,8 +34,8 @@
 
   deploy = {
     interactiveSudo = false;
-    fastConnection = false;
-    remoteBuild = true;
+    fastConnection = false; # copy the whole closure, override with --fast-connection <true/false>
+    remoteBuild = false; # enable with --remote-build
     magicRollback = true;
     autoRollback = true;
     nodes = lib.genAttrs allHostnames mkNode;
