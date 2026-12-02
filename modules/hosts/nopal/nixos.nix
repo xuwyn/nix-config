@@ -21,7 +21,7 @@
       (ff {})
       (bottom {})
       (firefox {})
-      (nvf {})
+      (helix {})
       (cava {noctaliaThemeEnabled = true;})
       (btop {noctaliaThemeEnabled = true;})
       (kitty {noctaliaThemeEnabled = true;})

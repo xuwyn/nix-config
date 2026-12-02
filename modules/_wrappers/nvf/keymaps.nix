@@ -7,10 +7,31 @@ in {
     keymaps = [
       # insert mode
       (mkKeymapWithOpts "i" "jk" "<ESC>" {desc = "Exit insert mode";})
-      # telescope
-      (mkKeymapWithOpts "n" "<leader>ff" "<cmd>Telescope find_files<CR>" {desc = "Find files";})
-      (mkKeymapWithOpts "n" "<leader>fg" "<cmd>Telescope live_grep<CR>" {desc = "Grep all files";})
-      (mkKeymapWithOpts "n" "<leader>fb" "<cmd>Telescope buffers<CR>" {desc = "Open buffers";})
+      # Snacks
+      (mkKeymapWithOpts "n" "<leader>ff" "function() Snacks.picker.files() end" {
+        lua = true;
+        desc = "Find files";
+      })
+      (mkKeymapWithOpts "n" "<leader>fg" "function() Snacks.picker.grep() end" {
+        lua = true;
+        desc = "Grep";
+      })
+      (mkKeymapWithOpts "n" "<leader>fb" "function() Snacks.picker.buffers() end" {
+        lua = true;
+        desc = "Buffers";
+      })
+      (mkKeymapWithOpts "n" "gr" "function() Snacks.picker.lsp_references() end" {
+        lua = true;
+        desc = "References";
+      })
+      (mkKeymapWithOpts "n" "<leader>fS" "function() Snacks.picker.lsp_workspace_symbols() end" {
+        lua = true;
+        desc = "Workspace symbols";
+      })
+      (mkKeymapWithOpts "n" "<leader>fs" "function() Snacks.picker.lsp_symbols() end" {
+        lua = true;
+        desc = "Document symbols";
+      })
       # file tree
       (mkKeymapWithOpts "n" "<leader>fe" "<cmd>Neotree toggle<CR>" {desc = "File browser toggle";})
       (mkKeymapWithOpts "n" "-" "<cmd>Oil<CR>" {desc = "Open parent directory (oil)";})
@@ -30,7 +51,10 @@ in {
         desc = "Go to previous diagnostic";
       })
       (mkKeymapWithOpts "n" "<leader>dl" "<cmd>lua vim.diagnostic.open_float()<CR>" {desc = "Show diagnostic details";})
-      (mkKeymapWithOpts "n" "<leader>dt" "<cmd>Trouble diagnostics toggle<CR>" {desc = "Toggle diagnostics list";})
+      (mkKeymapWithOpts "n" "<leader>dt" "function() Snacks.picker.diagnostics() end" {
+        lua = true;
+        desc = "Workspace diagnostics";
+      })
       # folding (nvim-ufo)
       (mkKeymapWithOpts "n" "zR" "function() require('ufo').openAllFolds() end" {
         lua = true;

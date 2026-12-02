@@ -26,6 +26,7 @@
         nixfmt
         tree-sitter
         ripgrep
+        fd
       ]
       ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
         wl-clipboard
@@ -200,7 +201,6 @@
       lspkind.enable = false; # redundant with blink
       lightbulb.enable = false;
       lspsaga.enable = false;
-      trouble.enable = true;
       lspSignature.enable = false; # conflicts with blink
       otter-nvim.enable = true;
       nvim-docs-view.enable = false;
@@ -246,29 +246,28 @@
         format.enable = false; # choose at runtime
         lsp.servers = ["nil"];
       };
+
       rust = {
         enable = true;
         extensions.crates-nvim.enable = false;
       };
+
       markdown = {
         enable = true;
-        extensions.render-markdown-nvim.enable = true;
+        extensions.render-markdown-nvim = {
+          enable = true;
+          setupOpts.latex.enabled = false;
+        };
       };
     };
 
     visuals = {
-      nvim-scrollbar.enable = false;
-      neoscroll-nvim.enable = false;
-      twilight-nvim.enable = false;
-      satellite-nvim.enable = false;
       nvim-web-devicons.enable = true;
       nvim-cursorline.enable = true;
       cinnamon-nvim.enable = true;
       fidget-nvim.enable = true;
       highlight-undo.enable = true;
       blink-indent.enable = true;
-      indent-blankline.enable = false;
-      cellular-automaton.enable = false;
     };
 
     statusline = {
@@ -289,7 +288,6 @@
     autopairs.nvim-autopairs.enable = true;
 
     autocomplete = {
-      nvim-cmp.enable = false;
       blink-cmp = {
         enable = true;
         setupOpts.signature.enabled = true;
@@ -340,18 +338,6 @@
       cheatsheet.enable = true;
     };
 
-    telescope = {
-      enable = true;
-      mappings = {
-        findFiles = "<leader>ff";
-        liveGrep = "<leader>fg";
-        buffers = "<leader>fb";
-        lspReferences = "gr";
-        lspDocumentSymbols = "<leader>fs";
-        lspWorkspaceSymbols = "<leader>fS";
-      };
-    };
-
     dashboard = {
       dashboard-nvim.enable = false;
       alpha.enable = true;
@@ -376,6 +362,28 @@
       motion = {
         hop.enable = false;
         leap.enable = true;
+      };
+      snacks-nvim = {
+        enable = true;
+        setupOpts.picker = {
+          enabled = true;
+          win.preview.wo = {
+            number = false;
+            relativenumber = false;
+            signcolumn = "no";
+            statuscolumn = "";
+          };
+          sources.lsp_symbols = {
+            filter.default = true;
+            format = lib.generators.mkLuaInline ''
+              function(item, picker)
+                local ret = Snacks.picker.format.lsp_symbol(item, picker)
+                ret[#ret + 1] = { "  " .. (item.kind or ""), "Comment" }
+                return ret
+              end
+            '';
+          };
+        };
       };
       images = {
         image-nvim.enable = false;
@@ -437,10 +445,6 @@
 
     session = {
       nvim-session-manager.enable = false;
-    };
-
-    gestures = {
-      gesture-nvim.enable = false;
     };
 
     comments = {
