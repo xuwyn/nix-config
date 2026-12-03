@@ -1,11 +1,19 @@
 {
   types,
   promise,
+  merge,
   ...
 }: {
-  inputs.zsh.from = {parent}: parent.zsh;
-
   options = {
+    shell = {
+      type = types.string;
+      mutators = ["/zsh"];
+      merge = merge.strings.concatLines;
+    };
+    fontFamily = {
+      type = types.string;
+      default = "Maple Mono NF";
+    };
     fontSize = {
       type = types.string;
       default = "8";
@@ -22,18 +30,15 @@
       options,
       inputs,
     }: let
-      inherit (inputs.nixpkgs.lib) getExe;
+      inherit (inputs.nixpkgs) lib;
     in
       {
-        command = getExe (inputs.zsh {});
+        font-family = options.fontFamily;
         font-size = options.fontSize;
         theme =
           if options.noctaliaThemeEnabled
           then "noctalia"
           else "Catppuccin Mocha";
-        custom-shader = "~/.config/ghostty/shaders/shader.glsl";
-        custom-shader-animation = "always";
-        term = "xterm-256color";
         confirm-close-surface = "false";
         window-theme = "dark";
         background-opacity = "0.85";
@@ -99,6 +104,7 @@
           "alt+s>e=equalize_splits"
         ];
       }
+      // lib.optionalAttrs (options ? shell) {command = options.shell;}
       // options.extraSettings);
   };
 }

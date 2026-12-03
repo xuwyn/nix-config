@@ -94,4 +94,10 @@
     inputs,
   }:
     inputs.nixpkgs.lib.getExe result);
+
+  mutations."/ghostty".shell = promise ({
+    result,
+    inputs,
+  }:
+    inputs.nixpkgs.lib.getExe result);
 }

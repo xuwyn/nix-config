@@ -3,7 +3,6 @@
   flakeInputs,
   username,
   promise,
-  merge,
   ...
 }: {
   inputs = {
@@ -18,7 +17,17 @@
 
     desktop = {
       type = types.attrs;
-      default = {};
+      default = {
+        startupCommands = [];
+        monitors = [];
+        cursor = {
+          name = "Bibata-Modern-Ice";
+          size = "24";
+        };
+        terminal = "kitty";
+        browser = "firefox";
+        editor = "nvim";
+      };
     };
 
     extraSettings = {

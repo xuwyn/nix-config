@@ -1,7 +1,7 @@
 {
   types,
   flakeInputs,
-  username,
+  # username,
   promise,
   merge,
   ...
@@ -9,7 +9,9 @@
   options = {
     desktop = {
       type = types.attrs;
-      default = {};
+      default = {
+        monitors = [];
+      };
     };
 
     package.default = promise ({inputs}: flakeInputs.noctalia.packages.${inputs.nixpkgs.pkgs.stdenv.hostPlatform.system}.default);

@@ -47,6 +47,8 @@
       inherit (reminaOutputs) nixosConfigurations darwinConfigurations;
     };
 
+    wrappersDir = ./modules/_wrappers;
+
     wrapperModules = perSystem (_: system: let
       pkgs = import inputs.nixpkgs {
         inherit system;
@@ -56,7 +58,7 @@
       root.modules = adios.lib.inject [
         inputs.adios-wrappers.wrapperModules
         (adios.lib.importModules {
-          directory = ./modules/_wrappers;
+          directory = wrappersDir;
           args =
             adios
             // {
@@ -67,6 +69,15 @@
       ];
     in
       (adios root {options."/nixpkgs" = {inherit pkgs;};}).modules);
+
+    # filter only locally declared wrappers
+    localWrappers = lib.concatLists (lib.mapAttrsToList (
+        name: type:
+          if type == "directory"
+          then lib.optional (builtins.pathExists (wrappersDir + "/${name}/default.nix")) name
+          else lib.optional (lib.hasSuffix ".nix" name) (lib.removeSuffix ".nix" name)
+      )
+      (builtins.readDir wrappersDir));
 
     isoConfigurations = lib.listToAttrs (lib.concatMap (
       system:
@@ -87,8 +98,8 @@
     formatter = perSystem (pkgs: _: pkgs.alejandra);
 
     # `nix run github:xuwyn/nix-config#<wrapped-package>`
-    packages =
-      perSystem (_: system:
-        builtins.mapAttrs (_: module: module {}) wrapperModules.${system});
+    packages = perSystem (_: system:
+      builtins.mapAttrs (_: module: module {})
+      (lib.getAttrs localWrappers wrapperModules.${system}));
   };
 }
