@@ -1,73 +1,66 @@
 {
+  showBattery ? false,
   monitors,
   lib,
 }: {
-  bar.default = {
-    background_opacity = 1;
-    capsule = true;
-    capsule_border_width = 0.0;
-    capsule_opacity = 0.0;
-    capsule_border = "primary";
-    capsule_foreground = "primary";
-    start = ["group:g4" "group:g5"];
-    center = ["group:g8" "group:g6" "group:g7"];
-    end = ["bracket_left" "group:g9" "bracket_right" "group:g3" "group:g1" "group:g2"];
-    font_family = "Maple Mono NF";
-    margin_edge = 0;
-    margin_ends = 0;
-    padding = 15;
-    panel_overlap = 0;
-    radius = 20;
-    radius_bottom_left = 10;
-    radius_bottom_right = 10;
-    radius_top_left = 0;
-    radius_top_right = 0;
-    shadow = false;
-    thickness = 32;
-    capsule_group = let
-      group = id: members: {
-        inherit id members;
-        accordion = false;
-        accordion_direction = "end";
-        border = "primary";
-        border_width = 0.0;
-        enabled = true;
-        fill = "surface_container";
-        foreground = "primary";
-        opacity = 0.0;
-        padding = 0.0;
-      };
-    in [
-      (group "g1" [
-        "bracket_left"
-        "temp"
-        "slash"
-        "cpu"
-        "slash"
-        "ram"
-        "slash"
-        "sysmon"
-        "bracket_right"
-      ])
-      (group "g2" ["bracket_left" "network" "slash" "bluetooth" "bracket_right"])
-      (group "g3" ["bracket_left" "nix-monitor" "bracket_right"])
-      (group "g4" ["bracket_left" "workspaces" "bracket_right"])
-      (group "g5" ["bracket_left" "radio" "media" "bracket_right"])
-      (group "g6" ["bracket_left" "cat_2" "clock" "cat" "bracket_right"])
-      (group "g7" ["bracket_left" "audio_visualizer" "bracket_right"])
-      (group "g8" ["bracket_left" "audio_visualizer" "bracket_right"])
-      ((group "g9" [
-          "launcher"
-          "slash"
-          "recorder"
-          "slash"
-          "notifications"
-          "slash"
-          "tray"
-        ])
-        // {accordion = true;})
-    ];
+  bar = let
+    mkGroup = id: members: {
+      inherit id members;
+      accordion = false;
+      accordion_direction = "end";
+      border = "primary";
+      border_width = 0.0;
+      enabled = true;
+      fill = "surface_container";
+      foreground = "primary";
+      opacity = 0.0;
+      padding = 0.0;
+    };
+
+    mkBar = g1: {
+      background_opacity = 1;
+      capsule = true;
+      capsule_border_width = 0.0;
+      capsule_opacity = 0.0;
+      capsule_border = "primary";
+      capsule_foreground = "primary";
+      start = ["group:g4" "group:g5"];
+      center = ["group:g8" "group:g6" "group:g7"];
+      end = ["bracket_left" "group:g9" "bracket_right" "group:g3" "group:g1" "group:g2"];
+      font_family = "Maple Mono NF";
+      margin_edge = 0;
+      margin_ends = 0;
+      padding = 15;
+      panel_overlap = 0;
+      radius = 20;
+      radius_bottom_left = 10;
+      radius_bottom_right = 10;
+      radius_top_left = 0;
+      radius_top_right = 0;
+      shadow = false;
+      thickness = 32;
+      capsule_group = [
+        (mkGroup "g1" g1)
+        (mkGroup "g2" ["bracket_left" "network" "slash" "bluetooth" "bracket_right"])
+        (mkGroup "g3" ["bracket_left" "nix-monitor" "bracket_right"])
+        (mkGroup "g4" ["bracket_left" "workspaces" "bracket_right"])
+        (mkGroup "g5" ["bracket_left" "radio" "media" "bracket_right"])
+        (mkGroup "g6" ["bracket_left" "cat_2" "clock" "cat" "bracket_right"])
+        (mkGroup "g7" ["bracket_left" "audio_visualizer" "bracket_right"])
+        (mkGroup "g8" ["bracket_left" "audio_visualizer" "bracket_right"])
+        ((mkGroup "g9" ["launcher" "slash" "recorder" "slash" "notifications" "slash" "tray"]) // {accordion = true;})
+      ];
+    };
+
+    g1Common = ["bracket_left" "temp" "slash" "cpu" "slash" "ram"];
+    g1Default = g1Common ++ ["slash" "sysmon" "bracket_right"];
+    g1Laptop = g1Common ++ ["slash" "battery" "bracket_right"];
+  in {
+    order = ["default" "laptop"];
+    default = mkBar g1Default // {enabled = !showBattery;};
+    laptop = mkBar g1Laptop // {enabled = showBattery;};
   };
+
   brightness.enable_ddcutil = true;
   control_center = {
     sidebar_section = "none";
@@ -446,7 +439,9 @@
       // {
         text = "/";
         type = "text";
+        interactive = false;
       };
+    battery = noPadding // {peek = true;};
     cat =
       noPadding
       // {

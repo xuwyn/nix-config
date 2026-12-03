@@ -62,6 +62,7 @@
       displayManager.mode = "tui";
 
       desktop = {
+        showBattery = true;
         monitors = [
           {
             name = "eDP-1";

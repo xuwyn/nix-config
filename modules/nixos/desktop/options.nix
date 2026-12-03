@@ -13,6 +13,10 @@
         default = [];
       };
 
+      showBattery = lib.mkEnableOption ''
+        Show battery widget on bar, disable to replace by storage monitor
+      '';
+
       monitors = lib.mkOption {
         type = lib.types.listOf (lib.types.submodule {
           options = {

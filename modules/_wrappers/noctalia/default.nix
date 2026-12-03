@@ -11,6 +11,7 @@
       type = types.attrs;
       default = {
         monitors = [];
+        showBattery = false;
       };
     };
 
@@ -38,7 +39,7 @@
     }:
       inputs.nixpkgs.lib.recursiveUpdate
       (import ./settings.nix {
-        inherit (options.desktop) monitors;
+        inherit (options.desktop) monitors showBattery;
         inherit (inputs.nixpkgs) lib;
       })
       options.extraSettings);
