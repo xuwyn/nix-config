@@ -5,12 +5,19 @@ show_setup_screen false
 default_layout "custom"
 
 keybinds preset="default" {
-    unbind "Ctrl n" // conflicted with nvim
+    unbind "Ctrl n" // conflicted with nvim terminal
+    unbind "Ctrl h" // conflicted with nvim smart-splits
     shared_except "resize" "locked" {
         bind "Alt r" { SwitchToMode "Resize"; }
     }
+    shared_except "move" "locked" {
+        bind "Alt m" { SwitchToMode "Move"; }
+    }
     resize {
         bind "Alt r" { SwitchToMode "Normal"; }
+    }
+    move {
+        bind "Alt m" { SwitchToMode "Normal"; }
     }
 }
 
