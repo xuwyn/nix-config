@@ -28,8 +28,8 @@
   in {
     hostname = name;
     profiles =
-      lib.optionalAttrs (nixosConfig != null) {nixos = mkNixosProfile nixosConfig;}
-      // lib.optionalAttrs (darwinConfig != null) {darwin = mkDarwinProfile darwinConfig;};
+      lib.optionalAttrs (nixosConfig != null) {system = mkNixosProfile nixosConfig;}
+      // lib.optionalAttrs (darwinConfig != null) {system = mkDarwinProfile darwinConfig;};
   };
 
   deploy = {

@@ -133,7 +133,8 @@
     "repo": "deploy-rs",
     "rev": "16901271e5b30b591e56f7a84f25f186fb20f3e1",
     "narHash": "sha256-IxaZkb9rCGEZ+yGndxKXONeIEcKMzoFUsvLTB5G/caw=",
-    "lastModified": 1786361680
+    "lastModified": 1786361680,
+    "public": true
   },
   "disko": {
     "type": "github",

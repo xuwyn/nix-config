@@ -88,6 +88,7 @@ exclude_follow = ["nixpkgs"]
 url = "github:nix-community/preservation"
 
 [inputs.deploy-rs]
+# url = "github:serokell/deploy-rs"
 url = "github:serokell/deploy-rs/16901271e5b30b591e56f7a84f25f186fb20f3e1"
 
 [inputs.multiverse]

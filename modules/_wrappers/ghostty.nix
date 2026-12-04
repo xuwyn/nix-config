@@ -5,27 +5,39 @@
   ...
 }: {
   options = {
+    package.default = promise ({inputs}: let
+      inherit (inputs.nixpkgs) pkgs;
+    in
+      if pkgs.stdenv.hostPlatform.isDarwin
+      then pkgs.ghostty-bin
+      else pkgs.ghostty);
+
     shell = {
       type = types.string;
       mutators = ["/zsh"];
       merge = merge.strings.concatLines;
     };
+
     fontFamily = {
       type = types.string;
       default = "Maple Mono NF";
     };
+
     fontSize = {
       type = types.string;
       default = "8";
     };
+
     noctaliaThemeEnabled = {
       type = types.bool;
       default = false;
     };
+
     extraSettings = {
       type = types.attrs;
       default = {};
     };
+
     settings.default = promise ({
       options,
       inputs,
@@ -107,4 +119,37 @@
       // lib.optionalAttrs (options ? shell) {command = options.shell;}
       // options.extraSettings);
   };
+
+  inputs.mkWrapper.options = promise ({
+    options,
+    inputs,
+  }: let
+    inherit (inputs.nixpkgs) pkgs lib;
+    generator = pkgs.formats.keyValue {listsAsDuplicateKeys = true;};
+  in {
+    inherit (options) package;
+
+    # ghostty-bin (darwin) ships no systemd unit, so only rewrite it on linux
+    postWrap = lib.optionalString (!pkgs.stdenv.hostPlatform.isDarwin) ''
+      cp $out/share/systemd/user/app-com.mitchellh.ghostty.service app-com.mitchellh.ghostty.service
+      chmod +w app-com.mitchellh.ghostty.service
+      substituteInPlace app-com.mitchellh.ghostty.service \
+        --replace-fail "${options.package}/bin/ghostty" "$out/bin/ghostty"
+      cp --remove-destination app-com.mitchellh.ghostty.service $out/share/systemd/user/app-com.mitchellh.ghostty.service
+    '';
+
+    symlinks = {
+      "$out/ghostty/config.ghostty" =
+        if options ? configFile
+        then options.configFile
+        else if options ? settings
+        then generator.generate "config.ghostty" options.settings
+        else null;
+    };
+
+    flags = [
+      "--config-default-files=false"
+      "--config-file=$out/ghostty/config.ghostty"
+    ];
+  });
 }
