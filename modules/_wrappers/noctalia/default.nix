@@ -20,7 +20,7 @@
     #   pkgs = inputs.nixpkgs.pkgs;
     # in
     #   pkgs.writeShellScriptBin "noctalia" ''
-    #     exec /home/${username}/Documents/noctalia/build-debug/noctalia "$@"
+    #     exec /home/${username}/Projects/noctalia/build-debug/noctalia "$@"
     #   ''
     #   // {
     #     pname = "noctalia";

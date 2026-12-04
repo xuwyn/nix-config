@@ -361,9 +361,9 @@
     "type": "github",
     "owner": "barrulus",
     "repo": "rummage",
-    "rev": "710349f1ca7e0108856d81b95b3aa51c001839ee",
-    "narHash": "sha256-izwUocW8bdgF+aOSNJXlDZ3wdhV76UpnOgyRtl2iHTI=",
-    "lastModified": 1795970316,
+    "rev": "b959ab4cbb909041ba43a3d94a2e56ceb03aa068",
+    "narHash": "sha256-GEZa0hu8KIyrlmLdU0qiHu/P8EWdpuemI7NPxUC+b4o=",
+    "lastModified": 1796333550,
     "public": true
   },
   "silentSDDM": {

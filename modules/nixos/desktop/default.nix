@@ -45,6 +45,7 @@
       (wm.swayimg {})
       (wm.rummage {})
       noctalia
+      python3 # keyboard overlay
       slurp # gsr region capture
       evtest # bongocat
       tesseract # ocr

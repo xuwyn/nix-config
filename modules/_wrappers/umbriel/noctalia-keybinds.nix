@@ -1,4 +1,4 @@
-# This weird format is leftover from when I have to share noctalia with more than 1 WMs
+# This weird format is leftover from when I have to share noctalia with more than compositor
 [
   {
     key = "ALT + TAB";
@@ -99,6 +99,10 @@
         --pipe-to-command --pipe-command 'sh -c "tesseract stdin stdout | wl-copy" && \
         noctalia msg notification-show "Copied to clipboard"'
     '';
+  }
+  {
+    key = "SUPER + O";
+    command = "noctalia msg plugin h-jangra/keyviz:keylistener all toggle";
   }
   {
     key = "SUPER + R";

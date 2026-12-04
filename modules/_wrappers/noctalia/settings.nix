@@ -48,7 +48,7 @@
         (mkGroup "g6" ["bracket_left" "cat_2" "clock" "cat" "bracket_right"])
         (mkGroup "g7" ["bracket_left" "audio_visualizer" "bracket_right"])
         (mkGroup "g8" ["bracket_left" "audio_visualizer" "bracket_right"])
-        ((mkGroup "g9" ["launcher" "slash" "recorder" "slash" "notifications" "slash" "tray"]) // {accordion = true;})
+        ((mkGroup "g9" ["launcher" "slash" "recorder" "slash" "widget" "slash" "notifications" "slash" "tray"]) // {accordion = true;})
       ];
     };
 
@@ -285,6 +285,7 @@
       "nilsonlinux/world-radio"
       "rylos/tailnet"
       "srounce/systemd"
+      "h-jangra/keyviz"
     ];
     source = [
       {
@@ -414,6 +415,8 @@
   widget = let
     noPadding = {capsule_padding = 0;};
   in {
+    # ah yes, very descriptive naming 🥴
+    widget = noPadding // {type = "h-jangra/keyviz:widget";};
     audio_visualizer =
       noPadding
       // {

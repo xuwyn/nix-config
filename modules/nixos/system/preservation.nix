@@ -93,6 +93,7 @@
               "Documents"
               "Downloads"
               "Pictures"
+              "Projects"
               "Videos"
               "Music"
             ];

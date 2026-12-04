@@ -33,6 +33,10 @@
         key = "VIDEOS";
         path = "Videos";
       }
+      {
+        key = "PROJECTS";
+        path = "Projects";
+      }
     ];
   in {
     environment.systemPackages = with pkgs; [

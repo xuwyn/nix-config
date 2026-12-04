@@ -40,16 +40,51 @@
         startup.mode = "home";
 
         keyboard = {
+          type_to_jump = false; # conflict with yazi
+          preset = "yazi";
           wrap = true;
           vim = true;
         };
-
-        photos.enabled = false;
 
         previews = {
           media = true;
           pdf = true;
         };
+
+        bindings = [
+          {
+            id = "goto-pictures";
+            context = "files";
+            keys = ["g" "p"];
+            command = "go_to";
+            args = {path = "~/Pictures";};
+            description = "Goto ~/Pictures";
+          }
+          {
+            id = "goto-videos";
+            context = "files";
+            keys = ["g" "v"];
+            command = "go_to";
+            args = {path = "~/Videos";};
+            description = "Goto ~/Videos";
+          }
+          {
+            id = "goto-local";
+            context = "files";
+            keys = ["g" "l"];
+            command = "go_to";
+            args = {path = "~/.local";};
+            description = "Goto ~/.local";
+          }
+          {
+            id = "goto-config";
+            context = "files";
+            keys = ["g" "c"];
+            command = "go_to";
+            args = {path = "~/.config";};
+            description = "Goto ~/.config";
+          }
+        ];
       };
     };
 
