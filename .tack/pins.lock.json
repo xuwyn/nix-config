@@ -361,9 +361,9 @@
     "type": "github",
     "owner": "barrulus",
     "repo": "rummage",
-    "rev": "b959ab4cbb909041ba43a3d94a2e56ceb03aa068",
-    "narHash": "sha256-GEZa0hu8KIyrlmLdU0qiHu/P8EWdpuemI7NPxUC+b4o=",
-    "lastModified": 1796333550,
+    "rev": "3e4bb366895f39b90891ef0e8e1ef0e24ef5915c",
+    "narHash": "sha256-xjjI8G0dJijaQvCGigToiV+HgJ8SrQvQCz1dgHUieRI=",
+    "lastModified": 1796427187,
     "public": true
   },
   "silentSDDM": {
@@ -421,9 +421,9 @@
     "type": "github",
     "owner": "noctalia-dev",
     "repo": "umbriel",
-    "rev": "ec129eb511d1d46eee31a63fdc0f9f39c9e35381",
-    "narHash": "sha256-0so/bKthyEswRKChfflYDKU9L5XnyjxsDoGnFTHDseI=",
-    "lastModified": 1796153352,
+    "rev": "2149d49103ab0b41f3b3ae8a11afa3e5704b41ca",
+    "narHash": "sha256-8YDMVtcHlm5/52bwo1UzLj+6pxZswQGKnvXWWJM4bFM=",
+    "lastModified": 1796435533,
     "public": true
   },
   "waydroid-script": {

@@ -64,6 +64,10 @@ in
       action = "overview-toggle";
       repeat = false;
     };
+    "Mod+Ctrl+Tab" = {
+      action = "overview-toggle spread";
+      repeat = false;
+    };
 
     # Windows/columns movement
     "Mod+Shift+WheelUp" = "window-move-or-workspace-up";

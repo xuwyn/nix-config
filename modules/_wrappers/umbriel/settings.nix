@@ -164,9 +164,14 @@ in {
   };
 
   overview = {
+    spread = {
+      all_workspaces = true;
+      all_outputs = true;
+    };
     zoom = 0.5; # Workspace scale in overview, 0.1-0.75
     shortcuts = false;
-    # background_blur = true; # Blur the wallpaper behind overview rows
-    # workspace_wallpaper = true; # Mirror wallpapers inside workspace previews
+    close_buttons = false;
+    background_blur = true; # Blur the wallpaper behind overview rows
+    workspace_wallpaper = true; # Mirror wallpapers inside workspace previews
   };
 }

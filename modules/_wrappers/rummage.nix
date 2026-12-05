@@ -15,6 +15,15 @@
       type = types.attrs;
       merge = merge.attrs.recursively;
       default = {
+        interface.language = "system";
+
+        sidebar.expand_folders = true;
+
+        windows = {
+          reuse = true;
+          separate_settings = true;
+        };
+
         animations = {
           enabled = false;
           events.directory_open = "none";
@@ -24,8 +33,11 @@
 
         font = {
           family = "sans-serif";
+          size = 13.0;
           monospace = "monospace";
         };
+
+        open.programs = true;
 
         pointer = {
           double_click_ms = 400;
@@ -61,6 +73,14 @@
             description = "Goto ~/Pictures";
           }
           {
+            id = "goto-projects";
+            context = "files";
+            keys = ["g" "r"];
+            command = "go_to";
+            args = {path = "~/Projects";};
+            description = "Goto ~/Projects";
+          }
+          {
             id = "goto-videos";
             context = "files";
             keys = ["g" "v"];
@@ -75,14 +95,6 @@
             command = "go_to";
             args = {path = "~/.local";};
             description = "Goto ~/.local";
-          }
-          {
-            id = "goto-config";
-            context = "files";
-            keys = ["g" "c"];
-            command = "go_to";
-            args = {path = "~/.config";};
-            description = "Goto ~/.config";
           }
         ];
       };
@@ -101,13 +113,21 @@
       options,
       inputs,
     }: let
-      generator = inputs.nixpkgs.pkgs.formats.toml {};
+      pkgs = inputs.nixpkgs.pkgs;
+      generator = pkgs.formats.toml {};
+
+      unchecked = generator.generate "config.toml" options.settings;
+
+      configFile = pkgs.runCommand "rummage-config.toml" {} ''
+        ${options.package}/bin/rummage --config ${unchecked} --check-config
+        cp ${unchecked} $out
+      '';
     in {
       inherit (options) package;
       symlinks = {
         "$out/rummage/config.toml" =
           if options ? settings
-          then generator.generate "config.toml" options.settings
+          then configFile
           else null;
       };
       flags =
@@ -119,6 +139,5 @@
         else [];
     }
   );
-
   result = promise ({results}: results.mkWrapper);
 }
