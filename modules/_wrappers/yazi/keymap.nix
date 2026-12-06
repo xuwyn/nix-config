@@ -36,7 +36,12 @@
       desc = "Paste into the hovered directory or CWD";
     }
     {
-      on = ["g" "p"];
+      on = ["g" "p" "r"];
+      run = "cd ~/Projects";
+      desc = "Go to Projects";
+    }
+    {
+      on = ["g" "p" "i"];
       run = "cd ~/Pictures";
       desc = "Go to Pictures";
     }

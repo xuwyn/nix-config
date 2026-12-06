@@ -74,7 +74,7 @@
           {
             id = "goto-pictures";
             context = "files";
-            keys = ["g" "p"];
+            keys = ["g" "p" "i"];
             command = "go_to";
             args = {path = "~/Pictures";};
             description = "Goto ~/Pictures";
@@ -82,7 +82,7 @@
           {
             id = "goto-projects";
             context = "files";
-            keys = ["g" "r"];
+            keys = ["g" "p" "r"];
             command = "go_to";
             args = {path = "~/Projects";};
             description = "Goto ~/Projects";

@@ -33,8 +33,12 @@
     command = "noctalia msg settings-toggle";
   }
   {
-    key = "SUPER + SHIFT + W";
+    key = "SUPER + CTRL + SHIFT + W";
     command = "noctalia msg panel-toggle wallpaper";
+  }
+  {
+    key = "SUPER + SHIFT + W";
+    command = "noctalia msg wallpaper-random";
   }
   {
     key = "SUPER + ALT + W";
