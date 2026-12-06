@@ -6,6 +6,8 @@
     pkgs,
     lib,
     config,
+    self,
+    system,
     ...
   }: let
     userDirs = [
@@ -63,12 +65,15 @@
 
     xdg.portal = {
       enable = true;
-      extraPortals = [pkgs.xdg-desktop-portal-gtk];
-      config.umbriel = {
-        # zed needs these
-        "org.freedesktop.portal.FileChooser" = ["gtk"];
+      extraPortals = [
+        pkgs.xdg-desktop-portal-gtk
+        (self.wrapperModules.${system}.rummage {})
+      ];
+      config.common = {
+        default = ["rummage" "gtk"];
+        "org.freedesktop.portal.FileChooser" = ["rummage"];
         "org.freedesktop.portal.OpenURI" = ["gtk"];
-        "org.freedesktop.impl.portal.Secret" = "oo7-portal";
+        "org.freedesktop.impl.portal.Secret" = ["oo7-portal"];
       };
     };
 
