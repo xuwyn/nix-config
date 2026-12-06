@@ -33,7 +33,7 @@
 <details>
 <summary>More details on the config structure</summary>
 
-**Remina:** A fork of [lamina](https://github.com/iynaix/lamina), a helper
+**Remina:** A fork of [Lamina](https://github.com/iynaix/lamina), a helper
 library originally developed by [iynaix](https://github.com/iynaix) for
 multi-host setups (see [remina.nix](./lib/remina.nix)).
 

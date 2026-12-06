@@ -52,9 +52,7 @@ system user called `deploy` is declared on NixOS (see
    Or run it as a oneliner
 
    ```sh
-   curl -sL https://raw.githubusercontent.com/xuwyn/nix-config/main/scripts/mac-create-deploy-user.sh \
-   -o /tmp/mac-create-deploy-user.sh && \
-   sudo sh /tmp/mac-create-deploy-user.sh; rm -f /tmp/mac-create-deploy-user.sh
+   f=$(mktemp) && curl -fsSL https://raw.githubusercontent.com/xuwyn/nix-config/main/scripts/mac-create-deploy-user.sh -o "$f" && sudo bash "$f"; rm -f "$f"
    ```
 
    </details>

@@ -172,7 +172,7 @@ ssh -i /run/secrets/openssh_key nixos@<iso-ip-addr>
 xwnix-install
 
 # if not using custom iso
-sh <(curl -L https://raw.githubusercontent.com/xuwyn/nix-config/main/scripts/install.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/xuwyn/nix-config/main/scripts/install.sh)
 ```
 
 Key transfer post-installation (necessary if a separate user key is declared for

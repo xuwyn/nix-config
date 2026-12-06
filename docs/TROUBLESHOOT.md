@@ -19,13 +19,13 @@ Boot into an external drive running any distro with Nix installed and run this
 oneliner:
 
 ```sh
-sh <(curl -L https://raw.githubusercontent.com/xuwyn/nix-config/main/scripts/recover.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/xuwyn/nix-config/main/scripts/recover.sh)
 ```
 
 If on a distro without `nixos-install`, execute the oneliner in a nix shell:
 
 ```sh
-nix shell nixpkgs#nixos-install-tools --command sh <(curl -L https://raw.githubusercontent.com/xuwyn/nix-config/main/scripts/recover.sh)
+nix shell nixpkgs#nixos-install-tools --command bash <(curl -fsSL https://raw.githubusercontent.com/xuwyn/nix-config/main/scripts/recover.sh)
 ```
 
 ## NVIDIA Shenanigans
@@ -84,8 +84,7 @@ sudo ./scripts/fix-nix-pam.sh
 Or use this oneliner to download the script, execute and then delete it:
 
 ```sh
-curl -sL https://raw.githubusercontent.com/xuwyn/nix-config/main/scripts/fix-nix-pam.sh -o /tmp/fix.sh && \
-sudo sh /tmp/fix.sh; rm -f /tmp/fix.sh
+f=$(mktemp) && curl -fsSL https://raw.githubusercontent.com/xuwyn/nix-config/main/scripts/fix-nix-pam.sh -o "$f" && sudo bash "$f"; rm -f "$f"
 ```
 
 ## Avoid IFD for Cross-Platform Deployment

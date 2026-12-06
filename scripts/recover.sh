@@ -64,7 +64,7 @@ function check_nixos_install_tools() {
   if [[ "$0" == /proc/self/fd/* || "$0" == /dev/fd/* ]]; then
     echo "To run this script as a one-liner, please wrap it in a nix shell like this:"
     echo
-    echo "  nix shell nixpkgs#nixos-install-tools --command bash <(curl -L <script-url>)"
+    echo "  nix shell nixpkgs#nixos-install-tools --command bash <(curl -fsSL <script-url>)"
     echo
     exit 1
   fi
