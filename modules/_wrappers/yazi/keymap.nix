@@ -26,6 +26,11 @@
       desc = "Cut selected files";
     }
     {
+      on = "<Esc>";
+      run = ["escape" "unyank"];
+      desc = "Clear selection and cancel yank/cut";
+    }
+    {
       on = "<C-p>";
       run = "plugin yank-clipboard -- --action=paste";
       desc = "Paste files from system clipboard";

@@ -64,12 +64,12 @@
     "type": "github",
     "owner": "xuwyn",
     "repo": "assets",
-    "rev": "0aee31f665261ceeaee396344315f6d28c63cee4",
-    "narHash": "sha256-OEjN9Uc/pwDtXpKFAkxpNso0spnA1AJT1PGiO6T+qEQ=",
-    "lastModified": 1796384650,
+    "rev": "aad257931e99e49551f6488d3382b5289df9f587",
+    "narHash": "sha256-nw3wAADi4Kzr6Aqfj6S+R1Ljos3Nlgus9xkfqcTyW4Y=",
+    "lastModified": 1796537119,
     "archive": {
-      "hash": "sha256-rQ7Gh1Gm9VWge0xTQ1CyWI8dxM5c7yfrrXsMUVuPvTw=",
-      "outHash": "sha256-7eONpNB8fB3GlDyXhKP6CXyi+cPsjQiy4kQzi5gVduk="
+      "hash": "sha256-7CTC9PO8PjGyR4QECWOqxTvnEqx76sF71sgho855/Mc=",
+      "outHash": "sha256-Wm6qWczNPHJC2ELiKxkFzmA7B9o7KFTiocr7H9knn/I="
     },
     "public": true
   },
@@ -361,9 +361,9 @@
     "type": "github",
     "owner": "barrulus",
     "repo": "rummage",
-    "rev": "4819a0965b932979263f0293a4d1ed9eecc4af73",
-    "narHash": "sha256-QVF05ZtDnDordkzA+A9+hLqNMB3fyXTwKQMIp9OGK54=",
-    "lastModified": 1796477808,
+    "rev": "b292a4aa1326ffcfb2570ce9dd57522edf16696a",
+    "narHash": "sha256-zadhTeNYUYxH3ZcWP1BvkTQzS2f7Qd5p5v2/FRtV4J4=",
+    "lastModified": 1796548762,
     "public": true
   },
   "silentSDDM": {

@@ -146,5 +146,26 @@
         else [];
     }
   );
-  result = promise ({results}: results.mkWrapper);
+
+  result = promise ({
+    results,
+    options,
+    inputs,
+    ...
+  }: let
+    pkgs = inputs.nixpkgs.pkgs;
+    wrapped-rummage = results.mkWrapper;
+    svc = "share/dbus-1/services/org.freedesktop.impl.portal.desktop.rummage.service";
+  in
+    pkgs.symlinkJoin {
+      name = "rummage-wrapped";
+      paths = [wrapped-rummage options.package];
+      meta = options.package.meta;
+      postBuild = ''
+        rm $out/${svc}
+        substitute ${options.package}/${svc} $out/${svc} \
+          --replace-fail "Exec=${options.package}/bin/rummage" \
+                         "Exec=${options.package}/bin/rummage --config ${wrapped-rummage}/rummage/config.toml"
+      '';
+    });
 }
