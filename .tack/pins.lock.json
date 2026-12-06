@@ -114,9 +114,9 @@
     "type": "github",
     "owner": "Ly-sec",
     "repo": "Cressida",
-    "rev": "dc3476165d9ca99136bb93f15076b626dbcfbaca",
-    "narHash": "sha256-CIFdG75cSbk2xPduK3Xo+oNhVmm22JH9eTQEzFG5DSw=",
-    "lastModified": 1796039055,
+    "rev": "f4807f7fa72371d31360de61762473e82819bea3",
+    "narHash": "sha256-+KCYBUOcOZfyn99ufOKpfVvjXRebYp27HiMepCjn/8c=",
+    "lastModified": 1796498093,
     "public": true
   },
   "default": {
@@ -361,9 +361,9 @@
     "type": "github",
     "owner": "barrulus",
     "repo": "rummage",
-    "rev": "3e4bb366895f39b90891ef0e8e1ef0e24ef5915c",
-    "narHash": "sha256-xjjI8G0dJijaQvCGigToiV+HgJ8SrQvQCz1dgHUieRI=",
-    "lastModified": 1796427187,
+    "rev": "4819a0965b932979263f0293a4d1ed9eecc4af73",
+    "narHash": "sha256-QVF05ZtDnDordkzA+A9+hLqNMB3fyXTwKQMIp9OGK54=",
+    "lastModified": 1796477808,
     "public": true
   },
   "silentSDDM": {
@@ -421,9 +421,9 @@
     "type": "github",
     "owner": "noctalia-dev",
     "repo": "umbriel",
-    "rev": "53855f03e46ffa72497333192405df2024da7624",
-    "narHash": "sha256-iuXc5Pr3dUl2J+eQyU1SLLaWwz67gJBUpHoGCdRn2Zg=",
-    "lastModified": 1796447671,
+    "rev": "2e903dcc1f855a29370773b81f0e31a00701de02",
+    "narHash": "sha256-IikknbzBY/xYUHfWJAE+rUJ/nq5TfQBvLRySctkKAo8=",
+    "lastModified": 1796512847,
     "public": true
   },
   "waydroid-script": {

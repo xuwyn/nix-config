@@ -5,6 +5,7 @@
   ".." = "cd ..";
 
   cow = ", fortune | , cowsay | , lolcat";
+  dino = ", fortune | , cowsay -f stegosaurus";
   colour = ", colorscript -e panes";
   weatherspect = "nix run github:xuwyn/nix-config#weatherspect";
   mvs = "nix run github:fzakaria/nixpkgs-multiverse#mvs -- ";

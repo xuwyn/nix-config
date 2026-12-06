@@ -29,7 +29,14 @@
           events.directory_open = "none";
         };
 
-        appearance.background_opacity = 1;
+        appearance = {
+          keep_parent_column = true;
+          background_opacity = 1;
+          transparent_settings = false;
+          palette_source = "auto";
+          color_scheme = "system";
+          preview_position = "right";
+        };
 
         font = {
           family = "sans-serif";
