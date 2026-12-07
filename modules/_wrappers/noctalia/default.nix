@@ -44,4 +44,20 @@
       })
       options.extraSettings);
   };
+
+  result = promise ({
+    results,
+    options,
+    inputs,
+  }: let
+    inherit (inputs.nixpkgs) lib pkgs;
+    noctalia-config = options.configFile or ((pkgs.formats.toml {}).generate "noctalia.toml" options.settings);
+  in
+    results.mkWrapper.overrideAttrs (old: {
+      buildCommand =
+        old.buildCommand
+        + ''
+          ${lib.getExe options.package} config validate ${noctalia-config}
+        '';
+    }));
 }

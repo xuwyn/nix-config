@@ -74,9 +74,9 @@
               networking.networkmanager.enable = true;
 
               # old hardware compat -- comment these out on newer hardware
-              boot.extraModulePackages = [config.boot.kernelPackages.broadcom_sta];
-              boot.blacklistedKernelModules = ["b43" "bcma" "ssb"];
-              nixpkgs.config.permittedInsecurePackages = ["broadcom-sta-6.30.223.271-59-${config.boot.kernelPackages.kernel.version}"];
+              # boot.extraModulePackages = [config.boot.kernelPackages.broadcom_sta];
+              # boot.blacklistedKernelModules = ["b43" "bcma" "ssb"];
+              # nixpkgs.config.permittedInsecurePackages = ["broadcom-sta-6.30.223.271-59-${config.boot.kernelPackages.kernel.version}"];
 
               # bye bye xterm
               services.xserver.excludePackages = [pkgs.xterm];
