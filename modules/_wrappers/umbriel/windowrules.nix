@@ -148,4 +148,8 @@
     };
     opacity = 0.80;
   }
+  {
+    match.app_id = "^(com.mitchellh.ghostty)$";
+    blur_client_requests = false;
+  }
 ]
