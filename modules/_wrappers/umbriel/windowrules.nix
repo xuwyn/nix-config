@@ -24,6 +24,10 @@
     };
   }
   {
+    match.app_id = "^firefox$";
+    windowed_fullscreen = true;
+  }
+  {
     match.title = "^(Picture-in-Picture|Picture in picture)$";
     default_floating = true;
     default_maximize = false;

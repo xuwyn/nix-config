@@ -58,6 +58,7 @@ in
     "Mod+Shift+F" = "window-toggle-floating";
     "Mod+F" = "window-toggle-fullscreen";
     "Mod+Ctrl+F" = "window-toggle-maximize";
+    "Mod+Alt+F" = "window-toggle-windowed-fullscreen";
 
     # Overview
     "Mod+Tab" = {
@@ -139,6 +140,6 @@ in
     })
     noctaliaBinds)
   // lib.mergeAttrsList (map (n: {
-    "Mod+${n}" = "workspace-switch ${n}";
-    "Mod+Shift+${n}" = "window-move-to-workspace ${n}";
+    "Mod+${n}" = "workspace-switch --index ${n}";
+    "Mod+Shift+${n}" = "window-move-to-workspace --index ${n}";
   }) (map toString (lib.range 1 9)))

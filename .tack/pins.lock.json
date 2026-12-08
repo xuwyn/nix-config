@@ -421,9 +421,9 @@
     "type": "github",
     "owner": "noctalia-dev",
     "repo": "umbriel",
-    "rev": "2e903dcc1f855a29370773b81f0e31a00701de02",
-    "narHash": "sha256-IikknbzBY/xYUHfWJAE+rUJ/nq5TfQBvLRySctkKAo8=",
-    "lastModified": 1796512847,
+    "rev": "2b933e2a0261058b45bd7f18da73ed180122065c",
+    "narHash": "sha256-22mAh3IXSzFP8mvTvcK4nnwl9vKZVCQTXjQLj8eQmSk=",
+    "lastModified": 1796704196,
     "public": true
   },
   "waydroid-script": {

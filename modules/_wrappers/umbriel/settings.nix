@@ -1,4 +1,5 @@
 {
+  lib,
   desktop,
   username,
   ...
@@ -52,10 +53,13 @@ in {
     empty_above = false; # Keep one empty workspace above active range
   };
 
-  # NOTE: only work for single monitor
+  # NOTE: only works for 2 monitors
   output = let
-    kanjiNumerals = ["一" "二" "三" "四" "五"];
-    mkOutput = monitor: {
+    kanjiNumerals = ["一" "二" "三" "四" "五" "六"];
+    counts = [3 3]; # workspaces per output, in monitor order
+    mkOutput = i: monitor: let
+      start = lib.foldl' (a: b: a + b) 0 (lib.take i counts);
+    in {
       name = monitor.name;
       value = {
         enabled = true;
@@ -66,11 +70,11 @@ in {
         tearing = false;
         direct_scanout = true;
         hdr = "auto";
-        workspaces = kanjiNumerals;
+        workspaces = lib.sublist start (builtins.elemAt counts i) kanjiNumerals;
       };
     };
   in
-    builtins.listToAttrs (map mkOutput monitors);
+    builtins.listToAttrs (lib.imap0 mkOutput monitors);
 
   input = {
     middle_click_paste = true; # Primary-selection paste; applies on reload

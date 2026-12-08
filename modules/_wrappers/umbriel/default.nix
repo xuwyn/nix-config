@@ -65,7 +65,7 @@
       in
         (lib.recursiveUpdate (import ./settings.nix {
             inherit (options) desktop;
-            inherit username;
+            inherit username lib;
           })
           options.extraSettings)
         // {
