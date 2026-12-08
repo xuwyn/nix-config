@@ -38,6 +38,9 @@
       custom = ''
         layout {
             tab hide_floating_panes=true {
+                pane size=1 borderless=true {
+                    plugin location="status-bar"
+                }
                 pane
                 pane size=1 borderless=true {
                     plugin location="compact-bar"
@@ -52,6 +55,9 @@
                 }
             }
             new_tab_template hide_floating_panes=true {
+                pane size=1 borderless=true {
+                    plugin location="status-bar"
+                }
                 pane
                 pane size=1 borderless=true {
                     plugin location="compact-bar"

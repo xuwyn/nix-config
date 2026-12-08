@@ -2,20 +2,72 @@ show_startup_tips false
 show_release_notes false
 show_setup_screen false
 
+bars_hidden_on_start "status-bar"
+mode_hints_when_bars_hidden false // use status-bar instead
+
 default_layout "custom"
 
 keybinds preset="default" {
     unbind "Ctrl n" // conflicted with nvim terminal
     unbind "Ctrl h" // conflicted with nvim smart-splits
-    shared_except "resize" "locked" {
+
+    // launch session-manager as a non-floating window so that
+    // it does not open the floating terminal too
+    session {
+        bind "w" {
+            LaunchOrFocusPlugin "session-manager" {
+                in_place true
+                move_to_focused_tab true
+            };
+            SwitchToMode "Normal";
+        }
+        bind "c" {
+            LaunchOrFocusPlugin "configuration" {
+                in_place true
+                move_to_focused_tab true
+            };
+            SwitchToMode "Normal";
+        }
+        bind "p" {
+            LaunchOrFocusPlugin "plugin-manager" {
+                in_place true
+                move_to_focused_tab true
+            };
+            SwitchToMode "Normal";
+        }
+        bind "a" {
+            LaunchOrFocusPlugin "zellij:about" {
+                in_place true
+                move_to_focused_tab true
+            };
+            SwitchToMode "Normal";
+        }
+        bind "s" {
+            LaunchOrFocusPlugin "zellij:share" {
+                in_place true
+                move_to_focused_tab true
+            };
+            SwitchToMode "Normal";
+        }
+        bind "l" {
+            LaunchOrFocusPlugin "zellij:layout-manager" {
+                in_place true
+                move_to_focused_tab true
+            };
+            SwitchToMode "Normal";
+        }
+    }
+
+    shared_except "locked" {
         bind "Alt r" { SwitchToMode "Resize"; }
-    }
-    shared_except "move" "locked" {
         bind "Alt m" { SwitchToMode "Move"; }
+        bind "Alt /" { ToggleBars "status-bar"; } // toggle hints
     }
+
     resize {
         bind "Alt r" { SwitchToMode "Normal"; }
     }
+
     move {
         bind "Alt m" { SwitchToMode "Normal"; }
     }
