@@ -327,9 +327,9 @@
     "type": "github",
     "owner": "noctalia-dev",
     "repo": "noctalia",
-    "rev": "56f469ca22ce56bea9fae688f04f669c192422d5",
-    "narHash": "sha256-dT15IiYark2/EpcrdohKNI6xn6/ApwqynY4iHlovSfA=",
-    "lastModified": 1796681913,
+    "rev": "e0a4374110154eda3c0d012f70a4e375f0f33a27",
+    "narHash": "sha256-cYii5OGvs1KscSM72T1zr0BuTxSM6OyaRiGtIzCTwxs=",
+    "lastModified": 1796736917,
     "public": true
   },
   "nur-expressions": {
@@ -421,9 +421,9 @@
     "type": "github",
     "owner": "noctalia-dev",
     "repo": "umbriel",
-    "rev": "2b933e2a0261058b45bd7f18da73ed180122065c",
-    "narHash": "sha256-22mAh3IXSzFP8mvTvcK4nnwl9vKZVCQTXjQLj8eQmSk=",
-    "lastModified": 1796704196,
+    "rev": "ac7989d0dd30e4ba2bd3d4fd3dcadfcca0e05932",
+    "narHash": "sha256-VfVAXhf06gmjbFt+mDCtdJjuAJ6977hxh0DembS6dj4=",
+    "lastModified": 1796738023,
     "public": true
   },
   "waydroid-script": {

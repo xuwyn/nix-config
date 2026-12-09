@@ -71,6 +71,7 @@
             x = 0;
             y = 0;
             refresh = 60;
+            workspaces = 5;
           }
         ];
 

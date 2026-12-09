@@ -5,6 +5,7 @@
   module = {
     lib,
     pkgs,
+    config,
     ...
   }: {
     options.custom.desktop = {
@@ -37,6 +38,11 @@
             y = lib.mkOption {
               type = lib.types.int;
               default = 0;
+            };
+            workspaces = lib.mkOption {
+              type = lib.types.ints.between 1 9;
+              default = 1;
+              description = "Number of workspaces assigned to this monitor";
             };
           };
         });
@@ -73,5 +79,12 @@
         default = "nvim";
       };
     };
+
+    config.assertions = [
+      {
+        assertion = lib.foldl' (acc: m: acc + m.workspaces) 0 config.custom.desktop.monitors <= 9;
+        message = "custom.desktop.monitors: total workspaces exceed the 9 available kanji numerals";
+      }
+    ];
   };
 }

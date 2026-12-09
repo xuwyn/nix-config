@@ -97,6 +97,7 @@
           x = 0;
           y = 0;
           refresh = 164.955;
+          workspaces = 3;
         }) ["DP-1" "DP-4"];
 
         startupCommands = [
