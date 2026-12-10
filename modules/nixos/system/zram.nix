@@ -10,11 +10,10 @@
     cfg = config.custom.zram;
   in {
     options.custom.zram = {
-      enable = lib.mkOption {
-        type = lib.types.bool;
-        default = true;
-        description = "zram swap, zram-backed /tmp, and systemd-oomd";
-      };
+      enable =
+        (lib.mkEnableOption "zram swap, zram-backed /tmp, and systemd-oomd")
+        // {default = true;};
+
       tmpMaxSize = lib.mkOption {
         type = lib.types.str;
         default = "2048";

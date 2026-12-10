@@ -6,11 +6,9 @@
     pkgs,
     ...
   }: {
-    options.custom.binfmt.enable = lib.mkOption {
-      type = lib.types.bool;
-      default = true;
-      description = "Extra architecture emulation (aarch64-linux) and AppImage support";
-    };
+    options.custom.binfmt.enable =
+      (lib.mkEnableOption "Extra architecture emulation (aarch64-linux) and AppImage support")
+      // {default = true;};
 
     config = lib.mkIf config.custom.binfmt.enable {
       # emulated extra architecture

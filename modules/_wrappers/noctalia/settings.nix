@@ -311,7 +311,10 @@
       layout = "full";
       show_navigation_labels = false;
     };
-    umbriel_overview_type_to_launch_enabled = true;
+
+    # bug when focus with keyboard in spread overview (2026-12-10)
+    umbriel_overview_type_to_launch_enabled = false;
+
     avatar_path = "~/.face";
     screenshot.directory = "~/Pictures/Screenshots";
     date_format = "%A, %Y %b %d";
@@ -427,12 +430,14 @@
       // {
         text = "[";
         type = "text";
+        interactive = false;
       };
     bracket_right =
       noPadding
       // {
         text = "]";
         type = "text";
+        interactive = false;
       };
     slash =
       noPadding

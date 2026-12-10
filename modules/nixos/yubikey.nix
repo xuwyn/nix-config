@@ -8,11 +8,9 @@
     system,
     ...
   }: {
-    options.custom.yubikey.enable = lib.mkOption {
-      type = lib.types.bool;
-      default = true;
-      description = "Enable yubikey support for sops-nix secrets";
-    };
+    options.custom.yubikey.enable =
+      (lib.mkEnableOption "Enable yubikey support for sops-nix secrets")
+      // {default = true;};
 
     config = lib.mkIf config.custom.yubikey.enable {
       # Read: https://themaxmur.github.io/RS-Key/linux.html#nixos-declarative

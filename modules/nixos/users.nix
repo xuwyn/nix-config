@@ -22,16 +22,8 @@
             default = [];
             description = "Public key files for SSH login";
           };
-          isAdmin = lib.mkOption {
-            type = lib.types.bool;
-            default = false;
-            description = "Whether this user is granted wheel (sudo) access";
-          };
-          isDeployer = lib.mkOption {
-            type = lib.types.bool;
-            default = false;
-            description = "Whether this user is a deploy-rs sudoer (not full wheel)";
-          };
+          isAdmin = lib.mkEnableOption "Whether this user is granted wheel (sudo) access";
+          isDeployer = lib.mkEnableOption "Whether this user is a deploy-rs sudoer (not full wheel)";
           extraGroups = lib.mkOption {
             type = lib.types.listOf lib.types.str;
             default = [];

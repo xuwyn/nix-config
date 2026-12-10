@@ -9,13 +9,9 @@
   }: let
     cfg = config.custom.scheduler;
   in {
-    options.custom.scheduler = {
-      enable = lib.mkOption {
-        type = lib.types.bool;
-        default = true;
-        description = "sched-ext scheduler and ananicy-cpp auto-nice daemon";
-      };
-    };
+    options.custom.scheduler.enable =
+      (lib.mkEnableOption "sched-ext scheduler and ananicy-cpp auto-nice daemon")
+      // {default = true;};
 
     config = lib.mkIf cfg.enable {
       # Please read https://wiki.cachyos.org/configuration/sched-ext/

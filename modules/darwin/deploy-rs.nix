@@ -12,11 +12,9 @@
     canaryRmGlob = "/tmp/deploy-rs-canary-*";
   in {
     options.custom.deploy = {
-      enable = lib.mkOption {
-        type = lib.types.bool;
-        default = true;
-        description = "deploy-rs support: deploy user assertion and sudoers rule";
-      };
+      enable =
+        (lib.mkEnableOption "deploy-rs support: deploy user assertion and sudoers rule")
+        // {default = true;};
 
       controller.enable = lib.mkEnableOption ''
         controller role: this host can deploy to other hosts

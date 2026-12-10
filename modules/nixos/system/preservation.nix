@@ -9,16 +9,14 @@
     ...
   }: let
     cfg = config.custom.preservation;
-    inherit (lib) types mkOption mapAttrs;
+    inherit (lib) types mkOption mkEnableOption mapAttrs;
   in {
     imports = [inputs.preservation.nixosModules.preservation];
 
     options.custom.preservation = {
-      enable = mkOption {
-        type = types.bool;
-        default = true;
-        description = "btrfs root wipe on boot, with /persist preserved";
-      };
+      enable =
+        (mkEnableOption "btrfs root wipe on boot, with /persist preserved")
+        // {default = true;};
       directories = mkOption {
         type = types.listOf (types.either types.str (types.attrsOf types.anything));
         default = [];

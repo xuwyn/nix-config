@@ -20,11 +20,8 @@
       };
     };
 
-    # Extra software
-    programs = {
-      localsend.enable = lib.mkDefault true;
-      dconf.enable = lib.mkDefault true;
-    };
+    # backend for gsettings, gtk stuffs need it
+    programs.dconf.enable = lib.mkDefault true;
 
     environment.systemPackages = with pkgs; [
       brightnessctl # laptop backlight

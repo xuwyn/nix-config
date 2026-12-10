@@ -8,11 +8,9 @@
     inputs,
     ...
   }: {
-    options.custom.boot.enable = lib.mkOption {
-      type = lib.types.bool;
-      default = true;
-      description = "systemd-boot, latest kernel, and plymouth";
-    };
+    options.custom.boot.enable =
+      (lib.mkEnableOption "systemd-boot, latest kernel, and plymouth")
+      // {default = true;};
 
     config = lib.mkIf config.custom.boot.enable {
       boot = {

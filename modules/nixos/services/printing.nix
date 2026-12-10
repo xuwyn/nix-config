@@ -7,11 +7,9 @@
     config,
     ...
   }: {
-    options.custom.printing.enable = lib.mkOption {
-      type = lib.types.bool;
-      default = true;
-      description = "CUPS printing, SANE scanning, and ipp-usb";
-    };
+    options.custom.printing.enable =
+      (lib.mkEnableOption "Enable printing support")
+      // {default = true;};
 
     config = lib.mkIf config.custom.printing.enable {
       hardware.sane = {

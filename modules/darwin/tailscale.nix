@@ -7,11 +7,9 @@
     system,
     ...
   }: {
-    options.custom.tailscale.enable = lib.mkOption {
-      type = lib.types.bool;
-      default = true;
-      description = "Tailscale daemon, plus a launchd job that authenticates it from the sops key";
-    };
+    options.custom.tailscale.enable =
+      (lib.mkEnableOption "Tailscale daemon, plus a launchd job that authenticates it from the sops key")
+      // {default = true;};
 
     config = lib.mkIf config.custom.tailscale.enable {
       sops.secrets.tailscale_key.sopsFile = ../common/sops/tailscale.yaml;

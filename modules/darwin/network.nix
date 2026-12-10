@@ -6,11 +6,9 @@
     host,
     ...
   }: {
-    options.custom.network.enable = lib.mkOption {
-      type = lib.types.bool;
-      default = true;
-      description = "Hostname, application firewall, and sshd";
-    };
+    options.custom.network.enable =
+      (lib.mkEnableOption "Hostname, application firewall, and sshd")
+      // {default = true;};
 
     config = lib.mkIf config.custom.network.enable {
       networking = {

@@ -6,9 +6,11 @@
     lib,
     ...
   }: {
-    programs.gpu-screen-recorder = {
+    # is this file even necessary...? 😔
+    programs.localsend = {
       enable = lib.mkDefault true;
-      package = pkgs.gpu-screen-recorder;
+      package = pkgs.localsend;
+      openFirewall = true;
     };
   };
 }

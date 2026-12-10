@@ -39,6 +39,8 @@
       package = umbriel;
     };
 
+    programs.gpu-screen-recorder.enable = lib.mkDefault true;
+
     environment.systemPackages = with pkgs; [
       umbriel
       (wm.mpv {})

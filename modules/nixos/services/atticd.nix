@@ -13,11 +13,9 @@
     unstableNixpkgs = inputs.nixpkgs.legacyPackages.${system};
   in {
     options.custom.atticd = {
-      enable = lib.mkOption {
-        type = lib.types.bool;
-        default = true;
-        description = "Enable attic server";
-      };
+      enable =
+        (lib.mkEnableOption "Enable attic server")
+        // {default = true;};
       device = lib.mkOption {
         type = lib.types.str;
         description = "Disk UUID for atticd storage";

@@ -11,11 +11,7 @@
     cacheDir = config.programs.ccache.cacheDir;
   in {
     options.custom.ccache = {
-      enable = lib.mkOption {
-        type = lib.types.bool;
-        default = true;
-        description = "ccache for selected packages";
-      };
+      enable = (lib.mkEnableOption "ccache for selected packages") // {default = true;};
 
       packages = lib.mkOption {
         type = lib.types.attrsOf (lib.types.functionTo lib.types.package);

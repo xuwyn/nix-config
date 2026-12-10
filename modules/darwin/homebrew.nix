@@ -8,11 +8,9 @@
   }: {
     imports = [inputs.nix-homebrew.darwinModules.nix-homebrew];
 
-    options.custom.homebrew.enable = lib.mkOption {
-      type = lib.types.bool;
-      default = true;
-      description = "nix-homebrew with declarative taps, and homebrew with zap cleanup";
-    };
+    options.custom.homebrew.enable =
+      (lib.mkEnableOption "nix-homebrew with declarative taps, and homebrew with zap cleanup")
+      // {default = true;};
 
     config = lib.mkIf config.custom.homebrew.enable {
       nix-homebrew = {

@@ -6,11 +6,9 @@
     lib,
     ...
   }: {
-    options.custom.nix-ld.enable = lib.mkOption {
-      type = lib.types.bool;
-      default = true;
-      description = "dynamic libraries for fhs stuffs";
-    };
+    options.custom.nix-ld.enable =
+      (lib.mkEnableOption "dynamic libraries for fhs stuffs")
+      // {default = true;};
 
     config = lib.mkIf config.custom.nix-ld.enable {
       programs.nix-ld = {

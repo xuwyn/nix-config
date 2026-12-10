@@ -46,6 +46,7 @@
       binfmt.enable = false;
       nix-ld.enable = false;
       printing.enable = false;
+      ccache.enable = false;
 
       # need declaration
       preservation.users.wyn = {};

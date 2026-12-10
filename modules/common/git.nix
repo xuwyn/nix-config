@@ -12,11 +12,9 @@
     owner = lib.head users;
     sopsFile = ./sops/git.yaml;
   in {
-    options.custom.git.enable = lib.mkOption {
-      type = lib.types.bool;
-      default = true;
-      description = "Install the git wrapper and its SSH key secrets";
-    };
+    options.custom.git.enable =
+      (lib.mkEnableOption "Install the git wrapper and its SSH key secrets")
+      // {default = true;};
 
     config = lib.mkIf cfg.enable (let
       git = self.wrapperModules.${system}.git {};

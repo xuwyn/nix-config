@@ -7,11 +7,9 @@
     options,
     ...
   }: {
-    options.custom.network.enable = lib.mkOption {
-      type = lib.types.bool;
-      default = true;
-      description = "Hostname, firewall, NetworkManager, avahi, and sshd";
-    };
+    options.custom.network.enable =
+      (lib.mkEnableOption "Hostname, firewall, NetworkManager, avahi, and sshd")
+      // {default = true;};
 
     config = lib.mkIf config.custom.network.enable {
       networking = {

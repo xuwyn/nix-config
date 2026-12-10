@@ -55,6 +55,8 @@
     programs.nixcord.enable = false;
 
     custom = {
+      printing.enable = false;
+
       ccache.packages = {
         cressida-ccache = _: inputs.cressida.packages.${system}.default;
       };
