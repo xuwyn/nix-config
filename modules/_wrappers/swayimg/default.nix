@@ -21,7 +21,11 @@
 
     extraPackages = {
       type = types.listOf types.derivation;
-      default = promise ({inputs}: with inputs.nixpkgs.pkgs; [wl-clipboard]);
+      default = promise ({inputs}:
+        with inputs.nixpkgs.pkgs; [
+          imagemagick
+          wl-clipboard
+        ]);
       description = "Packages added to the wrapper's PATH.";
     };
   };
