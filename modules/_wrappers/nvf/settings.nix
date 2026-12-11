@@ -178,6 +178,19 @@
           },
         },
       })
+
+      -- custom banner in dashboard
+      local art = {
+        "███╗   ██╗███████╗ ██████╗ ██╗   ██╗██╗███╗   ███╗",
+        "████╗  ██║██╔════╝██╔═══██╗██║   ██║██║████╗ ████║",
+        "██╔██╗ ██║█████╗  ██║   ██║██║   ██║██║██╔████╔██║",
+        "██║╚██╗██║██╔══╝  ██║   ██║╚██╗ ██╔╝██║██║╚██╔╝██║",
+        "██║ ╚████║███████╗╚██████╔╝ ╚████╔╝ ██║██║ ╚═╝ ██║",
+        "╚═╝  ╚═══╝╚══════╝ ╚═════╝   ╚═══╝  ╚═╝╚═╝     ╚═╝",
+      }
+      table.insert(art, "")
+      vim.g.startify_custom_header =
+        vim.fn["startify#pad"](vim.list_extend(art, vim.fn["startify#fortune#cowsay"]()))
     '';
 
     formatter.conform-nvim = {
@@ -197,20 +210,25 @@
         renameSymbol = "<leader>rn";
         codeAction = "<leader>ca";
       };
+
       formatOnSave = true;
-      lspkind.enable = false; # redundant with blink
-      lightbulb.enable = false;
-      lspsaga.enable = false;
-      lspSignature.enable = false; # conflicts with blink
-      otter-nvim.enable = true;
-      nvim-docs-view.enable = false;
-      presets.harper.enable = false;
+      otter-nvim.enable = true; # lsp for code embedded inside another file
+
       servers.rust-analyzer = {
         settings.rust-analyzer = {
           check = {
             command = "clippy";
           };
         };
+      };
+
+      # since I dont use lua for actual coding
+      servers.emmylua_ls = {
+        cmd = [(lib.getExe' pkgs.emmylua-ls "emmylua_ls")];
+        filetypes = ["lua"];
+        # deliberately no ".git", so it doesn't treat a whole repo as the project
+        root_markers = [".emmyrc.json" ".luarc.json"];
+        settings.emmylua.diagnostics.disable = ["undefined-global"];
       };
     };
 
@@ -235,7 +253,11 @@
       yaml.enable = true;
       toml.enable = true;
       json.enable = true;
-      lua.enable = true;
+
+      lua = {
+        enable = true;
+        lsp.enable = false; # terrible for my cpu
+      };
 
       html.enable = true;
       css.enable = true;
@@ -338,9 +360,10 @@
       cheatsheet.enable = true;
     };
 
-    dashboard = {
-      dashboard-nvim.enable = false;
-      alpha.enable = true;
+    # it has MRU shortcuts and fortune | cowsay ✨
+    dashboard.startify = {
+      enable = true;
+      changeToVCRoot = true;
     };
 
     notify = {

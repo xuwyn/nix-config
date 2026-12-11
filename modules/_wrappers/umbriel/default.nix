@@ -71,7 +71,11 @@
         // {
           window_rule = import ./windowrules.nix ++ options.extraWindowRules;
           animation = lib.recursiveUpdate (import ./animation.nix) options.extraAnimation;
-          environment = lib.recursiveUpdate (import ./environment.nix {inherit (options) desktop;}) options.extraEnvironment;
+          environment =
+            lib.recursiveUpdate (import ./environment.nix {
+              inherit (options) desktop;
+            })
+            options.extraEnvironment;
           keybinds =
             lib.recursiveUpdate (import ./keybinds.nix {
               inherit (options) desktop;
