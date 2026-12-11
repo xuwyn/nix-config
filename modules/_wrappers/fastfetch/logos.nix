@@ -55,16 +55,13 @@ in {
   nixos = {
     source = ./logos/nixos.txt;
     padding = {
-      top = 3;
+      top = 4;
       left = 0;
     };
   };
 
-  nun = {
-    source = ./logos/nun.png;
-    type = "kitty-icat";
-    height = 50;
-    width = 40;
+  noctalia = {
+    source = ./logos/noctalia.txt;
     padding = {
       top = 2;
       left = 0;
