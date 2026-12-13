@@ -19,6 +19,7 @@ flake-compat   = "flake-compat"
 home-manager   = "home-manager"
 nixpkgs-darwin = "nixpkgs"
 treefmt-nix    = "treefmt-nix"
+flake-utils    = ["utils"]
 
 # inputs.<name> fields
 #   url             required, shorturl ok, ?rev=<sha> pins an exact commit
@@ -31,9 +32,6 @@ treefmt-nix    = "treefmt-nix"
 #   unpack          fixed-only tarball or file
 [inputs.nixpkgs]
 url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
-
-[inputs.nixpkgs-stable]
-url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst"
 
 [inputs.nixos-raspberrypi]
 url            = "github:nvmd/nixos-raspberrypi/main"

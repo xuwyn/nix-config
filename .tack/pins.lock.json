@@ -27,7 +27,6 @@
     "nixos-raspberrypi": "github:nvmd/nixos-raspberrypi/main",
     "nixos-wsl": "github:nix-community/NixOS-WSL/main",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz",
-    "nixpkgs-stable": "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst",
     "noctalia": "github:noctalia-dev/noctalia/cachix",
     "nur-expressions": "gitlab:rycee/nur-expressions",
     "nvf": "github:notashelf/nvf",
@@ -317,13 +316,6 @@
     "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
     "narHash": "sha256-/BtPGTioJrhfoKmAmXocXl74Wx/yhWGm0HCiJ/Fvmmk=",
     "lastModified": 1796840808
-  },
-  "nixpkgs-stable": {
-    "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.15807.1a679097240b/nixexprs.tar.zst?lastModified=1796799557&rev=1a679097240bd2402722c2ee3340320ee9b770c5",
-    "rev": "1a679097240bd2402722c2ee3340320ee9b770c5",
-    "narHash": "sha256-T2pT/ISkJj2cLOrETIO63c8Jy2ybw+uZMlVkKvxji30=",
-    "lastModified": 1796799557
   },
   "noctalia": {
     "type": "github",

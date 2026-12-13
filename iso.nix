@@ -19,7 +19,9 @@
               config,
               pkgs,
               ...
-            }: {
+            }: let
+              wm = self.wrapperModules.${system};
+            in {
               # add memtest to the boot menu
               boot.loader.grub.memtest86.enable = pkgs.stdenv.hostPlatform.isx86;
               isoImage.makeBiosBootable = pkgs.stdenv.hostPlatform.isx86;
@@ -52,9 +54,8 @@
                     pkgs.age-plugin-yubikey
                     pkgs.yubikey-manager
                   ]
-                  ++ (with self.wrapperModules.${system}; [
+                  ++ (with wm; [
                     (nvf {})
-                    (zsh {})
                     (ns {})
                     (tealdeer {})
                     (shop {})
@@ -67,6 +68,17 @@
                   NIXPKGS_ALLOW_UNFREE = "1";
                 };
               };
+
+              # set login shell
+              users.users.nixos.shell = wm.zsh {};
+              programs.zsh.enable = true;
+
+              # override zsh
+              nixpkgs.overlays = [
+                (final: prev: {
+                  zsh = wm.zsh {};
+                })
+              ];
 
               # qol
               nixpkgs.config.allowUnfree = true;
@@ -162,7 +174,7 @@
         });
     };
 in {
-  kde-iso = mkIso inputs.nixpkgs-stable "installation-cd-graphical-calamares-plasma6";
-  minimal-iso = mkIso inputs.nixpkgs-stable "installation-cd-minimal"; # use `-combined` for latest kernel
-  cosmic-iso = mkIso inputs.nixpkgs-stable "installation-cd-graphical-calamares-cosmic";
+  kde-iso = mkIso inputs.nixpkgs "installation-cd-graphical-calamares-plasma6";
+  minimal-iso = mkIso inputs.nixpkgs "installation-cd-minimal"; # use `-combined` for latest kernel
+  cosmic-iso = mkIso inputs.nixpkgs "installation-cd-graphical-calamares-cosmic";
 }
