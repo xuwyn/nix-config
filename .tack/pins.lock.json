@@ -34,7 +34,7 @@
     "preservation": "github:nix-community/preservation",
     "rummage": "github:barrulus/rummage",
     "silentSDDM": "github:uiriansan/SilentSDDM",
-    "sonora": "github:sonorahq/sonora/nightly",
+    "sonora": "github:sonorahq/sonora/stable",
     "sops-nix": "github:Mic92/sops-nix",
     "spicetify-nix": "github:Gerg-L/spicetify-nix",
     "umbrella-fetch": "github:xuwyn/Umbrella-Fetch",
@@ -380,9 +380,9 @@
     "type": "github",
     "owner": "sonorahq",
     "repo": "sonora",
-    "rev": "cce1bc88aa426d7ddb0f1f39393df59cc1fc6b63",
-    "narHash": "sha256-1PivtPlOIHYoCT8SlMhcMfFiy3ZKDwhaI3Zl4xBCTKo=",
-    "lastModified": 1797016920,
+    "rev": "7de4887d12f32f5524dddb21655d377bb09455f1",
+    "narHash": "sha256-+r2uj/7hlDzuVYzBkSzFpewa9o3FMllinxTkWT9eZwA=",
+    "lastModified": 1796735263,
     "public": true
   },
   "sops-nix": {

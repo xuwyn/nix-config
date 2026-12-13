@@ -135,7 +135,8 @@ url  = "github:casualsnek/waydroid_script"
 type = "fetch"
 
 [inputs.sonora]
-url            = "github:sonorahq/sonora/nightly" # stable was not cached 😭
+# change to nightly if stable is not cached
+url            = "github:sonorahq/sonora/stable"
 exclude_follow = ["nixpkgs"]
 
 [groups.maa-cli]

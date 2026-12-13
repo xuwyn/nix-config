@@ -26,7 +26,7 @@
         ProgramArguments = [
           "/bin/sh"
           "-c"
-          "${config.services.tailscale.package}/bin/tailscale up --auth-key=file:${config.sops.secrets.tailscale_key.path}"
+          "${config.services.tailscale.package}/bin/tailscale up --auth-key=file:${config.sops.secrets.tailscale_key.path} --advertise-tags=tag:personal"
         ];
         WatchPaths = ["/var/run/tailscaled.socket"];
         RunAtLoad = false;

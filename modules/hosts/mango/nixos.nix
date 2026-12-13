@@ -49,6 +49,7 @@
     services = {
       upower.enable = false;
       power-profiles-daemon.enable = false;
+      tailscale.extraUpFlags = ["--advertise-tags=tag:personal"];
     };
 
     # use cressida for now
