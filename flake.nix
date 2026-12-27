@@ -66,9 +66,10 @@
               inherit username flakePath;
             };
         })
+        {nixpkgs.options.pkgs.default = pkgs;}
       ];
     in
-      (adios root {options."/nixpkgs" = {inherit pkgs;};}).modules);
+      (adios.eval root).modules);
 
     # filter only locally declared wrappers
     localWrappers = lib.concatLists (lib.mapAttrsToList (
