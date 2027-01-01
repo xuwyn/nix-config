@@ -7,11 +7,14 @@
   cow = ", fortune | , cowsay | , lolcat";
   dino = ", fortune | , cowsay -f stegosaurus";
   colour = ", colorscript -e panes";
+  cbonsai = ", cbonsai -il";
+
   weatherspect = "nix run github:xuwyn/nix-config#weatherspect";
   mvs = "nix run github:fzakaria/nixpkgs-multiverse#mvs -- ";
   ncr = "nix run github:greyxp1/ncr -- ";
   nix-graph = "nix run github:AlexAntonik/nix-graph -- ";
   tack = "nix run nixpkgs#tack -- ";
+  # nix-secrets = "nix run github:unnamed-systems/nix-secrets -- ";
 
   hjsw = ''hjem standalone switch --flake-attr=hjemConfigurations.\"$USER@$HOST\" --flake=$HOME/nix-config'';
   hjgc = "hjem standalone expire-generations --keep-last 1";

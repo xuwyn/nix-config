@@ -125,21 +125,14 @@ is routed via tailscale with `nginx` acts as reverse proxy (see
 
 **Generate Atticd Credential**
 
-Follow the [tutorial](https://docs.attic.rs/admin-guide/deployment/nixos.html)
-but output it as a file for easier copy and paste
-
 ```sh
-nix run nixpkgs#openssl -- genrsa -traditional 4096 | base64 -w0 > attic.b64
-
-# Copy the content
-cat attic.b64
+nix run nixpkgs#openssl -- rand -base64 64 | tr -d '\n'; echo
 ```
 
-Then add it to the server's sops secret in this format
+Then add it to the server's `atticd_env` in this format
 
-```yaml
-atticd_env: |
-ATTIC_SERVER_TOKEN_RS256_SECRET_BASE64=<content>
+```txt
+ATTIC_SERVER_TOKEN_HS256_SECRET_BASE64=<content>
 ```
 
 **Generate Attic Token for Clients**
@@ -156,8 +149,7 @@ Too bad! 🙃
 
 ```sh
 cd /tmp # to avoid permission error
-atticd-atticadm make-token --sub "wyn" --validity "3 months" --push "*" --pull "*" \
---create-cache "*" --destroy-cache "*"
+atticd-atticadm make-token --sub "wyn" --validity "1y" --push "*" --pull "*" --create-cache "*" --destroy-cache "*"
 ```
 
 Then add it to `access-tokens.yaml` as `attic_token`

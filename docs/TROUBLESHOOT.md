@@ -31,7 +31,7 @@ nix shell nixpkgs#nixos-install-tools --command bash <(curl -fsSL https://raw.gi
 ## NVIDIA Shenanigans
 
 - Use open-sourced driver for RTX 50xx (see
-  [nvidia.nix](../modules/nixos/drivers/nvidia.nix))
+  [nvidia.nix](../modules/nixos/hardware/nvidia.nix))
 - Use `offload` mode for laptop with NVIDIA GPU
 - Use `sync` mode for desktop with NVIDIA GPU
 - Use [nixGL](https://github.com/nix-community/nixGL) to run GUI apps installed

@@ -15,6 +15,7 @@
         (tealdeer {})
         (ns {})
         (nh {})
+        (direnv {})
         inputs.nix-index-database.packages.${system}.comma-with-db
       ]
       ++ [
@@ -30,7 +31,7 @@
           name = "nix-eval"; # for now this name is safe
           text = ''
             if [ $# -lt 2 ]; then
-              echo "usage: neval <nixos|darwin|hjem> <name> [nix flags, e.g. --show-trace]" >&2
+              echo "usage: nix-eval <nixos|darwin|hjem> <name> [nix flags, e.g. --show-trace]" >&2
               exit 1
             fi
 

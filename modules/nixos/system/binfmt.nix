@@ -11,17 +11,20 @@
       // {default = true;};
 
     config = lib.mkIf config.custom.binfmt.enable {
-      # emulated extra architecture
-      boot.binfmt.emulatedSystems = ["aarch64-linux"];
+      boot.binfmt = {
+        # emulated extra architecture
+        emulatedSystems = ["aarch64-linux"];
+        preferStaticEmulators = true;
 
-      # Appimage Support
-      boot.binfmt.registrations.appimage = {
-        wrapInterpreterInShell = false;
-        interpreter = "${pkgs.appimage-run}/bin/appimage-run";
-        recognitionType = "magic";
-        offset = 0;
-        mask = ''\xff\xff\xff\xff\x00\x00\x00\x00\xff\xff\xff'';
-        magicOrExtension = ''\x7fELF....AI\x02'';
+        # Appimage Support
+        registrations.appimage = {
+          wrapInterpreterInShell = false;
+          interpreter = "${pkgs.appimage-run}/bin/appimage-run";
+          recognitionType = "magic";
+          offset = 0;
+          mask = ''\xff\xff\xff\xff\x00\x00\x00\x00\xff\xff\xff'';
+          magicOrExtension = ''\x7fELF....AI\x02'';
+        };
       };
     };
   };

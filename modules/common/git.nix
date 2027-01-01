@@ -9,8 +9,6 @@
     ...
   }: let
     cfg = config.custom.git;
-    owner = lib.head users;
-    sopsFile = ./sops/git.yaml;
   in {
     options.custom.git.enable =
       (lib.mkEnableOption "Install the git wrapper and its SSH key secrets")
@@ -22,13 +20,16 @@
       environment.systemPackages = [git];
       hj.packages = [git];
 
-      sops.secrets = {
+      nix-secrets.secrets = let
+        owner = lib.head users;
+        recipients = ["lettuce" "xuwyn"];
+      in {
         git_key = {
-          inherit owner sopsFile;
+          inherit owner recipients;
           path = "${config.hj.directory}/.ssh/id_ed25519";
         };
         git_key_pub = {
-          inherit owner sopsFile;
+          inherit owner recipients;
           path = "${config.hj.directory}/.ssh/id_ed25519.pub";
         };
       };

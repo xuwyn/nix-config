@@ -61,6 +61,10 @@ url = "github:nix-community/nix-index-database"
 [inputs.sops-nix]
 url = "github:Mic92/sops-nix"
 
+[inputs.nix-secrets]
+url            = "github:unnamed-systems/nix-secrets"
+exclude_follow = ["nixpkgs"]
+
 [inputs.spicetify-nix]
 url            = "github:Gerg-L/spicetify-nix"
 exclude_follow = ["nixpkgs"]
@@ -155,6 +159,16 @@ url = "github:nix-community/nixGL"
 [inputs.cressida]
 url = "github:Ly-sec/Cressida"
 
+[inputs.cressida-pr82]
+url    = "https://github.com/Ly-sec/Cressida/compare/7d9603df68cb118c708c8098907d8f58f7f3eff5...c36af51e525aad871ffcdb55897b26858433309a.diff"
+type   = "fixed"
+unpack = "file"
+
+[inputs.cressida-pr83]
+url    = "https://github.com/Ly-sec/Cressida/compare/7d9603df68cb118c708c8098907d8f58f7f3eff5...49e10a566e55273efd5a10fb64f34742a77bbcf9.diff"
+type   = "fixed"
+unpack = "file"
+
 [inputs.nix-shop]
 url = "github:weegs710/nix-shop"
 
@@ -173,6 +187,9 @@ exclude_follow = ["nixpkgs"]
 [inputs.weatherspect]
 url  = "github:AnotherFoxGuy/weatherspect"
 type = "fetch"
+
+[inputs.luciole]
+url = "github:xuwyn/luciole/feat/config-file-env"
 
 [tack]
 recomposable = true

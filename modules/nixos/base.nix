@@ -19,7 +19,7 @@
       };
     };
 
-    # surely every nixos needs sops-nix?
-    sops.useSystemdActivation = true;
+    # surely every nixos needs nix-secrets?
+    services.userborn.enable = true;
   };
 }

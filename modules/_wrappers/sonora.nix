@@ -84,7 +84,8 @@
     };
   in
     pkgs.symlinkJoin {
-      name = "sonora";
+      pname = "sonora";
+      inherit (options.package) version;
       paths = [sonora];
       nativeBuildInputs = [pkgs.makeWrapper];
       postBuild = ''

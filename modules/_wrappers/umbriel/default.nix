@@ -112,7 +112,8 @@
     '';
   in
     pkgs.symlinkJoin {
-      name = "umbriel-wrapped";
+      pname = "umbriel";
+      inherit (options.package) version;
       paths = [options.package];
       meta = options.package.meta;
       passthru.providedSessions = ["umbriel"];

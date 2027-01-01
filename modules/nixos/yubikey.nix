@@ -9,7 +9,7 @@
     ...
   }: {
     options.custom.yubikey.enable =
-      (lib.mkEnableOption "Enable yubikey support for sops-nix secrets")
+      (lib.mkEnableOption "Enable yubikey support for nix-secrets")
       // {default = true;};
 
     config = lib.mkIf config.custom.yubikey.enable {
@@ -36,24 +36,29 @@
         });
       '';
 
-      # Yubikey is used as key for sops-nix's user secrets
-      # needs a systemd service to restart sops-nix decryption if key is detected
+      # Yubikey is used as key for nix-secrets' user secrets
+      # needs a systemd service to restart nix-secrets decryption if key is detected
       services.udev.extraRules = ''
         ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", \
           ENV{ID_VENDOR_ID}=="1050", ENV{ID_SMARTCARD_READER}=="1", \
-          TAG+="systemd", ENV{SYSTEMD_WANTS}+="sops-yubikey.service"
+          TAG+="systemd", ENV{SYSTEMD_WANTS}+="nix-secrets-yubikey.service"
       '';
 
-      systemd.services.sops-yubikey = {
-        description = "Decrypt sops secrets when a YubiKey is plugged in";
+      systemd.services.nix-secrets-yubikey = {
+        description = "Reactivate nix-secrets when a YubiKey is detected";
         wants = ["pcscd.service"];
-        after = ["pcscd.service"];
+        after = ["pcscd.service" "nix-secrets-activate.service"];
         serviceConfig = {
           Type = "oneshot";
           ExecStartPre = "${pkgs.coreutils}/bin/sleep 2"; # let pcscd enumerate the card
-          ExecStart = "${config.systemd.package}/bin/systemctl restart sops-install-secrets.service";
+          ExecStart = "${config.systemd.package}/bin/systemctl restart nix-secrets-activate.service";
         };
       };
+
+      # NOTE: nix-secrets-activate's polling takes lots of resources if an incorrect key is inserted
+      # need to be manually stopped (switching back to the correct key does not work)
+      # also might fuck up rebuild process too if it's left running 🫠
+      systemd.services.nix-secrets-activate.serviceConfig.TimeoutStartSec = "30s";
     };
   };
 }

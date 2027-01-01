@@ -35,16 +35,6 @@
       "zed/settings.json".source = zeditor.settingsFile;
     };
 
-    sops = {
-      age = {
-        keyFile = "${config.hj.directory}/.config/sops/age/keys.txt";
-        plugins = [pkgs.age-plugin-yubikey];
-      };
-      # sops.age.plugins override sops-nix's own PATH instead of appending it
-      # leads to hdiutil not found error
-      environment.PATH = lib.mkForce "${lib.makeBinPath config.sops.age.plugins}:/usr/bin:/bin:/usr/sbin:/sbin";
-    };
-
     custom = {
       ssh.hosts = {
         puffin = {};

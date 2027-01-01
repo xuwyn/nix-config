@@ -8,11 +8,14 @@
     "catppuccin-yazi": "github:yazi-rs/flavors",
     "chaotic": "github:chaotic-cx/nyx/nyxpkgs-unstable",
     "cressida": "github:Ly-sec/Cressida",
+    "cressida-pr82": "https://github.com/Ly-sec/Cressida/compare/7d9603df68cb118c708c8098907d8f58f7f3eff5...c36af51e525aad871ffcdb55897b26858433309a.diff",
+    "cressida-pr83": "https://github.com/Ly-sec/Cressida/compare/7d9603df68cb118c708c8098907d8f58f7f3eff5...49e10a566e55273efd5a10fb64f34742a77bbcf9.diff",
     "deploy-rs": "github:serokell/deploy-rs/16901271e5b30b591e56f7a84f25f186fb20f3e1",
     "disko": "github:nix-community/disko",
     "hjem": "github:feel-co/hjem",
     "homebrew-cask": "github:homebrew/homebrew-cask",
     "homebrew-core": "github:homebrew/homebrew-core",
+    "luciole": "github:xuwyn/luciole/feat/config-file-env",
     "maa-cli-aarch64-darwin": "https://github.com/MaaAssistantArknights/maa-cli/releases/download/{tag}/maa_cli-{tag}-aarch64-apple-darwin.tar.gz",
     "maa-cli-x86_64-linux": "https://github.com/MaaAssistantArknights/maa-cli/releases/download/{tag}/maa_cli-{tag}-x86_64-unknown-linux-gnu.tar.gz",
     "mac-app-util": "github:hraban/mac-app-util",
@@ -21,6 +24,7 @@
     "nix-darwin": "github:nix-darwin/nix-darwin/master",
     "nix-homebrew": "github:zhaofengli/nix-homebrew",
     "nix-index-database": "github:nix-community/nix-index-database",
+    "nix-secrets": "github:unnamed-systems/nix-secrets",
     "nix-shop": "github:weegs710/nix-shop",
     "nixcord": "github:4evy/nixcord",
     "nixgl": "github:nix-community/nixGL",
@@ -113,10 +117,22 @@
     "type": "github",
     "owner": "Ly-sec",
     "repo": "Cressida",
-    "rev": "5e6a41933537933ca929b37b3c6bc7b7a2ea4b02",
-    "narHash": "sha256-bjpX79SjIcidTmfgw6ktIMDsuhCC08cRwh//9qTIqcE=",
-    "lastModified": 1797160445,
+    "rev": "7d9603df68cb118c708c8098907d8f58f7f3eff5",
+    "narHash": "sha256-0z+KoXuRsNFJ1t/Znkao/QDuEpV79AaAUeAITM++Xd8=",
+    "lastModified": 1798633161,
     "public": true
+  },
+  "cressida-pr82": {
+    "type": "fixed",
+    "url": "https://github.com/Ly-sec/Cressida/compare/7d9603df68cb118c708c8098907d8f58f7f3eff5...c36af51e525aad871ffcdb55897b26858433309a.diff",
+    "sha256": "sha256-7Vy9sTCigCd4evWl+lI9NFKEXaI24lsjNGb/nj6DOM0=",
+    "unpack": "file"
+  },
+  "cressida-pr83": {
+    "type": "fixed",
+    "url": "https://github.com/Ly-sec/Cressida/compare/7d9603df68cb118c708c8098907d8f58f7f3eff5...49e10a566e55273efd5a10fb64f34742a77bbcf9.diff",
+    "sha256": "sha256-qL33QwT0EobML8xwjozUgKRVCgCErmcozh2ozHAlEns=",
+    "unpack": "file"
   },
   "default": {
     "type": "github",
@@ -203,6 +219,15 @@
     },
     "public": true
   },
+  "luciole": {
+    "type": "github",
+    "owner": "xuwyn",
+    "repo": "luciole",
+    "rev": "56558bcff5d195f40986b24acc14a0c98179e33d",
+    "narHash": "sha256-4YBOO3bRLW42hyOAmRxW4y6Up5MvHq0pbzb02BohsCk=",
+    "lastModified": 1798362972,
+    "public": true
+  },
   "maa-cli-aarch64-darwin": {
     "type": "fixed",
     "url": "https://github.com/MaaAssistantArknights/maa-cli/releases/download/v0.7.8/maa_cli-v0.7.8-aarch64-apple-darwin.tar.gz",
@@ -272,6 +297,15 @@
     "rev": "8b44a868d76dad6f757029e918541b3803a3539d",
     "narHash": "sha256-HD+gzu9E9NDrh3T5CaZiCwP5JRKhu3PpNLgGcw9EtDk=",
     "lastModified": 1796554698,
+    "public": true
+  },
+  "nix-secrets": {
+    "type": "github",
+    "owner": "unnamed-systems",
+    "repo": "nix-secrets",
+    "rev": "066b63f92e22c0029d4ce5c4215fb8036cd691a2",
+    "narHash": "sha256-DnrDtgL9a40dYKBa7FRkDVrDot2m3RK5g6WfBqEPijc=",
+    "lastModified": 1798569959,
     "public": true
   },
   "nix-shop": {
@@ -363,9 +397,9 @@
     "type": "github",
     "owner": "barrulus",
     "repo": "rummage",
-    "rev": "4a8a012ed330313d31b1bd95838107e5944d8cf2",
-    "narHash": "sha256-WgB3VNFOhKsCkP60RHtr//91v3xxnzCj5z/+MYo/h/E=",
-    "lastModified": 1796894174,
+    "rev": "32926fb2f8a50059de0af79a586df67b3f4623f4",
+    "narHash": "sha256-XjDch/PKDXz4cDTfc9WEBuuD9CLYSL0uVVWwyCaNTKQ=",
+    "lastModified": 1798578476,
     "public": true
   },
   "silentSDDM": {

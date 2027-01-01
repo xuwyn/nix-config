@@ -46,6 +46,7 @@
       (wm.mpv {})
       (wm.swayimg {})
       (wm.rummage {})
+      (wm.luciole {})
       noctalia
       python3 # keyboard overlay
       slurp # gsr region capture

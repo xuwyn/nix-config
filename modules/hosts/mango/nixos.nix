@@ -36,11 +36,6 @@
       inputs.umbrella-fetch.packages.${system}.default
     ];
 
-    sops.age = {
-      keyFile = "/persist${config.hj.directory}/.config/sops/age/keys.txt";
-      plugins = [pkgs.age-plugin-yubikey];
-    };
-
     # cachyos kernel
     chaotic.nyx.cache.enable = false; # disable this due to duplication
     boot.kernelPackages = pkgs.linuxPackages_cachyos;
@@ -49,7 +44,6 @@
     services = {
       upower.enable = false;
       power-profiles-daemon.enable = false;
-      tailscale.extraUpFlags = ["--advertise-tags=tag:personal"];
     };
 
     # use cressida for now
@@ -59,7 +53,15 @@
       printing.enable = false;
 
       ccache.packages = {
-        cressida-ccache = _: inputs.cressida.packages.${system}.default;
+        cressida-ccache = _:
+          inputs.cressida.packages.${system}.default.overrideAttrs (old: {
+            patches =
+              (old.patches or [])
+              ++ [
+                inputs.cressida-pr82
+                inputs.cressida-pr83
+              ];
+          });
       };
 
       ssh.hosts = {

@@ -65,11 +65,11 @@
     command = "noctalia msg panel-toggle noctalia/notes:panel";
   }
   {
-    key = "SUPER + SHIFT + E";
+    key = "SUPER + CTRL + E";
     command = "noctalia msg panel-toggle launcher /emo";
   }
   {
-    key = "SUPER + CTRL + E";
+    key = "SUPER + ALT + E";
     command = "noctalia msg panel-toggle launcher /kao";
   }
   {

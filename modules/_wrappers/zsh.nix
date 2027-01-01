@@ -18,6 +18,12 @@
 
     extraPackages.mutators = ["/eza" "/zoxide" "/starship"];
 
+    interactiveShellInit = {
+      type = types.string;
+      mutators = ["/direnv"];
+      merge = merge.strings.concatLines;
+    };
+
     plugins.default = promise ({inputs, ...}: let
       inherit (inputs.nixpkgs) pkgs;
     in
@@ -85,6 +91,9 @@
     export PATH="${lib.makeBinPath options.extraPackages}:$PATH"
 
     ${options.hostZshrc}
+
+    # upstream bug, missing $ (2026-12-24)
+    ${builtins.replaceStrings ["eval \"("] ["eval \"$("] options.interactiveShellInit}
 
     ${lib.getExe microfetch}
   '');

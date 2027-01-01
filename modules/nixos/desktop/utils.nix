@@ -35,6 +35,8 @@
     # Services to start
     services = {
       oo7.enable = lib.mkDefault true;
+      envfs.enable = true; # luciole kinda needs this
+      gvfs.enable = true;
       udev.packages = [pkgs.ddcutil];
       xserver = {
         enable = lib.mkDefault true;

@@ -29,11 +29,6 @@
       (zellij {noctaliaThemeEnabled = true;})
     ];
 
-    sops.age = {
-      keyFile = "/persist${config.hj.directory}/.config/sops/age/keys.txt";
-      plugins = [pkgs.age-plugin-yubikey];
-    };
-
     programs = {
       nixcord.enable = false;
       steam.enable = false;

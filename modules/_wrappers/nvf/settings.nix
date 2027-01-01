@@ -45,6 +45,7 @@
     };
 
     options = {
+      wrap = false;
       cursorline = true;
       gdefault = true; # replace all by default
       magic = true;

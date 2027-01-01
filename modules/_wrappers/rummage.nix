@@ -122,19 +122,12 @@
     }: let
       pkgs = inputs.nixpkgs.pkgs;
       generator = pkgs.formats.toml {};
-
-      unchecked = generator.generate "config.toml" options.settings;
-
-      configFile = pkgs.runCommand "rummage-config.toml" {} ''
-        ${options.package}/bin/rummage --config ${unchecked} --check-config
-        cp ${unchecked} $out
-      '';
     in {
       inherit (options) package;
       symlinks = {
         "$out/rummage/config.toml" =
           if options ? settings
-          then configFile
+          then generator.generate "config.toml" options.settings
           else null;
       };
       flags =
@@ -158,10 +151,13 @@
     svc = "share/dbus-1/services/org.freedesktop.impl.portal.desktop.rummage.service";
   in
     pkgs.symlinkJoin {
-      name = "rummage-wrapped";
+      pname = "rummage";
+      inherit (options.package) version;
       paths = [wrapped-rummage options.package];
       meta = options.package.meta;
       postBuild = ''
+        ${options.package}/bin/rummage --config ${results.mkWrapper}/rummage/config.toml --check-config
+
         rm $out/${svc}
         substitute ${options.package}/${svc} $out/${svc} \
           --replace-fail "Exec=${options.package}/bin/rummage" \

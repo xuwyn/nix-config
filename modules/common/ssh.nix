@@ -10,12 +10,13 @@
     Host ${name}
       hostName ${h.hostname}
       user ${cfg.username}
-      identityFile ${config.sops.secrets.openssh_key.path}
+      identityFile ${config.nix-secrets.secrets.openssh_key.path}
       identitiesOnly yes
       ${lib.optionalString (h.port != null) "port ${toString h.port}"}
   '';
 in {
   options.custom.ssh = {
+    enable = lib.mkEnableOption "Let this host ssh into others" // {default = true;};
     username = lib.mkOption {
       type = lib.types.str;
       default = lib.head users;
@@ -41,10 +42,10 @@ in {
     };
   };
 
-  config = {
-    sops.secrets.openssh_key = {
+  config = lib.mkIf cfg.enable {
+    nix-secrets.secrets.openssh_key = {
       owner = lib.head users;
-      sopsFile = ./sops/ssh.yaml;
+      recipients = ["xuwyn" "lettuce"];
     };
 
     hj.files.".ssh/config".text =

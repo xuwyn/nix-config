@@ -39,6 +39,11 @@
       addresses = true;
     };
 
+    # temporary fix for avahi fails to restart every switch, reboot doesnt fix it (2026-12-31)
+    systemd.services.avahi-daemon.serviceConfig.ExecStartPre = [
+      "+${pkgs.coreutils}/bin/rm -f /run/avahi-daemon/pid"
+    ];
+
     # micro sd card disk layout
     fileSystems = {
       "/boot/firmware" = {
@@ -58,6 +63,13 @@
       };
     };
 
+    # curse you nano
+    environment.systemPackages = with pkgs; [vim];
+    environment.variables = {
+      EDITOR = "vim";
+      VISUAL = "vim";
+    };
+
     custom = {
       git.enable = false;
       binfmt.enable = false;
@@ -65,20 +77,7 @@
       preservation.enable = false;
       printing.enable = false;
       yubikey.enable = false;
-
-      ssh.hosts = {
-        apricot = {};
-        mango = {};
-        capybara = {};
-        lettuce = {};
-        nopal = {};
-        "nopal.local" = {};
-        "apricot.local" = {};
-        "mango.local" = {};
-        "capybara.local" = {};
-        "lettuce.local" = {};
-      };
-
+      ssh.enable = false;
       atticd.device = "/dev/disk/by-label/cache";
     };
   };

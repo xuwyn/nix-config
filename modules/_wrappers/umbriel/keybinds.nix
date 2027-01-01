@@ -34,7 +34,8 @@ in
     "Mod+S" = "spawn sonora";
     "Mod+M" = "spawn spotify";
     "Mod+Z" = "spawn zeditor";
-    "Mod+E" = "spawn rummage";
+    "Mod+E" = "spawn luciole";
+    "Mod+Shift+E" = "spawn rummage";
     "Mod+Y" = "scratchpad-toggle yazi";
     "Ctrl+Shift+Escape" = "scratchpad-toggle btop";
     "Mod+Q" = "window-close";

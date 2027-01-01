@@ -117,7 +117,7 @@
     default_floating = true;
   }
   {
-    match.app_id = ''^(xdg-desktop-portal-gtk|org.gnome.FileRoller)$'';
+    match.app_id = ''^(xdg-desktop-portal-gtk|org.gnome.FileRoller|dev.noctalia.luciole-chooser)$'';
     default_floating = true;
     default_floating_size = {
       width = 0.5;
@@ -126,7 +126,7 @@
     opacity = 0.90;
   }
   {
-    match.app_id = ''^([Rr]ummage)$'';
+    match.app_id = ''^([Rr]ummage|dev.noctalia.luciole|luciole)$'';
     default_floating = true;
     default_floating_size = {
       width = 0.7;

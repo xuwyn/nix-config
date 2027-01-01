@@ -28,13 +28,17 @@
     };
 
     config = lib.mkIf cfg.enable {
+      services.tailscale.extraUpFlags = ["--advertise-tags=tag:server"];
+
       # attic-server
       environment.systemPackages = [unstableNixpkgs.attic-server];
-      sops.secrets.atticd_env = {};
+      nix-secrets.secrets.atticd_env = {
+        recipients = ["servers"];
+      };
       services.atticd = {
         enable = true;
         package = unstableNixpkgs.attic-server;
-        environmentFile = config.sops.secrets.atticd_env.path;
+        environmentFile = config.nix-secrets.secrets.atticd_env.path;
         settings = {
           listen = "127.0.0.1:${toString cfg.port}";
           database.url = "postgres://atticd@localhost/atticd?host=/run/postgresql";

@@ -62,6 +62,21 @@ sops updatekeys secrets.yaml
 sudo -E sops updatekeys secrets.yaml
 ```
 
+## nix-secrets
+
+Read the nix-secrets'
+[CLI usage](https://nix-secrets.unnamed.systems/usage.html) for more info.
+
+```sh
+cd /path/to/flake
+
+# create/update secret
+nix-secrets --flake .#$HOST edit --storage ./secrets <SECRET>
+
+# rekey secrets (after updating recipients)
+sudo nix-secrets --flake .#$HOST rekey --storage ./secrets [SECRETS]
+```
+
 ## RS-Key
 
 This section documents the procedure to setup an RP2350 USB as an encryption key
@@ -85,19 +100,20 @@ to act like a knockoff yubikey for `ykman` and `age-plugin-yubikey`
 ```sh
 git clone https://github.com/TheMaxMur/RS-Key.git
 cd RS-Key
-nix develop
+nix develop # or just use direnv
 
 # 4MB board:
-nix develop -c env VIDPID=Yubikey5 bash scripts/build.sh
+VIDPID=Yubikey5 bash scripts/build.sh
 
 # 2MB board:
-nix develop -c env VIDPID=Yubikey5 FLASH_SIZE=2M KVMAIN=896K bash scripts/build.sh
+VIDPID=Yubikey5 FLASH_SIZE=2M KVMAIN=896K bash scripts/build.sh
 
 # inspect the image
 , picotool info -a target/trustzone/combined.uf2
 
 # flash the firmware (hold BOOTSEL/BOOT button while plugging in, then run):
-, picotool load -v target/trustzone/combined.uf2 && , picotool reboot
+sudo , picotool load -v target/trustzone/combined.uf2 && sudo , picotool reboot
+# If the above fails, just drag and drop it, works most of the time
 
 # verify
 , lsusb | grep -i 1050        # Yubico VID (1209 for RS-Key)
@@ -110,7 +126,7 @@ Change default management key to be compatible with `age-plugin-yubikey`
 
 ```sh
 # current mgmt key (blank = default) and PIN (default 123456)
-ykman piv access change-management-key -a TDES --protect
+ykman piv access change-management-key -a AES192 --protect
 ```
 
 **(Optional)** Factory reset PIN/PUK if the default get scrambled mid-setup,
@@ -126,8 +142,11 @@ Updating PIN/PUK in this step is completely optional. Besides, if the hardware
 is breached, it's game over anyway, so don't sweat the no-prompt policy either
 🙃
 
+Also note that `--t tagpq` is default in `age-plugin-yubikey` >= `0.6.0` so no
+need to pass it to the command below:
+
 ```sh
-age-plugin-yubikey --generate --slot 1 --pin-policy never --touch-policy never --name sops-nix --force
+age-plugin-yubikey --generate --slot 1 --pin-policy never --touch-policy never --name nix-secrets --force
 ```
 
 Then add its public key to `.sops.yaml` and run `sops updatekeys` for all the
@@ -151,8 +170,8 @@ one (if there are more than one) and run
 
 > [!WARNING]
 > Having more than one yubikey entry in `keys.txt` will break interaction-less
-> remote deployment, cause it will always prompt if one of the keys is not
-> detected on the target machine
+> remote deployment with sops-nix and error with nix-secrets, cause it will
+> always prompt if one of the keys is not detected on the target machine
 
 ```sh
 # delete previous keys.txt (run once)

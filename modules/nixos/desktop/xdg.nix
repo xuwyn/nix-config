@@ -68,10 +68,11 @@
       extraPortals = [
         pkgs.xdg-desktop-portal-gtk
         (self.wrapperModules.${system}.rummage {})
+        (self.wrapperModules.${system}.luciole {})
       ];
       config.common = {
-        default = ["rummage" "gtk"];
-        "org.freedesktop.portal.FileChooser" = ["rummage"];
+        default = ["luciole" "rummage" "gtk"];
+        "org.freedesktop.portal.FileChooser" = ["luciole"];
         "org.freedesktop.portal.OpenURI" = ["gtk"];
         "org.freedesktop.impl.portal.Secret" = ["oo7-portal"];
       };

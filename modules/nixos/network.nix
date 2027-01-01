@@ -38,6 +38,10 @@
           ports = [22];
         };
       };
+
+      # tailscale can potentially trigger start-limit-hit on boot
+      # increase restart limit for nscd only (2027-01-01)
+      systemd.services.nscd.startLimitBurst = 20;
     };
   };
 }

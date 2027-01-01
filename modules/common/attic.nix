@@ -20,14 +20,14 @@ in {
 
   config = {
     # TODO: Every host uses the same token for all caches... ¯\_(ツ)_/¯
-    sops.secrets.attic_token = {
+    nix-secrets.secrets.attic_token = {
       owner = lib.head users;
-      sopsFile = ./sops/access-tokens.yaml;
+      recipients = ["puffin" "lettuce" "xuwyn"]; # fucking hate this
     };
 
-    sops.templates.".netrc".content = ''
+    nix-secrets.templates.".netrc".content = ''
       machine ${cfg.tailscaleDomain}
-      password ${config.sops.placeholder.attic_token}
+      password ${config.nix-secrets.secrets.attic_token.templateKey}
     '';
 
     environment.systemPackages = [inputs.nixpkgs.legacyPackages.${system}.attic-client];
@@ -36,7 +36,7 @@ in {
       default-server = "tailscale";
       servers.tailscale = {
         endpoint = "https://${cfg.tailscaleDomain}";
-        token-file = config.sops.secrets.attic_token.path;
+        token-file = config.nix-secrets.secrets.attic_token.path;
       };
     };
   };

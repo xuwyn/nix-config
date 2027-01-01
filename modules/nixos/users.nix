@@ -6,6 +6,7 @@
     users,
     self,
     system,
+    host,
     ...
   }: let
     cfg = config.custom.users;
@@ -54,7 +55,7 @@
           openssh.authorizedKeys.keyFiles = u.sshKeys;
         }
         // lib.optionalAttrs (!u.isDeployer) {
-          hashedPasswordFile = lib.mkDefault config.sops.secrets."${name}_password".path;
+          hashedPasswordFile = lib.mkDefault config.nix-secrets.secrets."${name}_password".path;
         })
       cfg;
 
@@ -64,10 +65,10 @@
 
       environment.shells = lib.unique (map (u: u.shell) (lib.attrValues cfg));
 
-      sops.secrets = lib.mapAttrs' (name: u:
+      nix-secrets.secrets = lib.mapAttrs' (name: u:
         lib.nameValuePair "${name}_password" {
-          sopsFile = ../common/sops/${name}.yaml;
           neededForUsers = true;
+          recipients = ["${name}_nixosHosts"]; # this is so stupid I hate it 😫
         })
       (lib.filterAttrs (_: u: !u.isDeployer) cfg);
     };

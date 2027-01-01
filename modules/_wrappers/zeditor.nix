@@ -99,7 +99,8 @@
     settingsFile = json.generate "zed-settings.json" (lib.recursiveUpdate options.settings options.extraSettings);
   in
     pkgs.symlinkJoin {
-      name = "zeditor-wrapped";
+      pname = "zeditor";
+      inherit (options.package) version;
       paths = [options.package];
       nativeBuildInputs = [pkgs.makeWrapper];
       passthru.settingsFile = settingsFile; # expose for hjem on darwin
